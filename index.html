@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -20,6 +19,49 @@
       --text-sub: #5f6c80;
       --border-soft: #e5e7eb;
       --max-width: 1040px;
+
+      /* 時間帯で変わる色（既定は「朝」. JavaScript が body のクラスで切り替える） */
+      --page-bg: radial-gradient(circle at top left, #fff7ed 0, #fdfcfb 40%, #f9fafb 100%);
+      --header-bg: linear-gradient(120deg, #ffedd5, #fee2e2);
+      --header-border: #fed7aa;
+      --header-sub: #92400e;
+      --footer-bg: linear-gradient(120deg, #fefce8, #f9fafb);
+      --today-bg: rgba(255, 255, 255, 0.75);
+      --today-border: rgba(248, 171, 101, 0.6);
+      --today-now: #ffedd5;
+    }
+
+    /* 朝（5:00〜10:59）：やわらかな朝焼け */
+    body.time-morning {
+      --page-bg: radial-gradient(circle at top left, #fff7ed 0, #fdfcfb 40%, #f9fafb 100%);
+      --header-bg: linear-gradient(120deg, #ffedd5, #fee2e2);
+      --header-border: #fed7aa;
+      --header-sub: #92400e;
+      --footer-bg: linear-gradient(120deg, #fefce8, #f9fafb);
+      --today-border: rgba(248, 171, 101, 0.6);
+      --today-now: #ffedd5;
+    }
+
+    /* 昼（11:00〜16:59）：明るい青空 */
+    body.time-day {
+      --page-bg: radial-gradient(circle at top left, #e0f2fe 0, #f0f9ff 45%, #f8fafc 100%);
+      --header-bg: linear-gradient(120deg, #bae6fd, #e0f2fe 55%, #fef9c3);
+      --header-border: #7dd3fc;
+      --header-sub: #075985;
+      --footer-bg: linear-gradient(120deg, #e0f2fe, #f8fafc);
+      --today-border: rgba(56, 189, 248, 0.6);
+      --today-now: #e0f2fe;
+    }
+
+    /* 晩（17:00〜翌4:59）：夕暮れから夜空 */
+    body.time-evening {
+      --page-bg: linear-gradient(180deg, #312e81 0, #1e1b4b 55%, #0f172a 100%);
+      --header-bg: linear-gradient(120deg, #fed7aa, #fbcfe8 45%, #c7d2fe);
+      --header-border: #a5b4fc;
+      --header-sub: #4c1d95;
+      --footer-bg: linear-gradient(120deg, #e0e7ff, #f1f5f9);
+      --today-border: rgba(129, 140, 248, 0.6);
+      --today-now: #e0e7ff;
     }
 
     * {
@@ -29,9 +71,11 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top left, #fff7ed 0, #fdfcfb 40%, #f9fafb 100%);
+      background: var(--page-bg);
+      background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.7;
+      transition: background 0.6s ease;
     }
 
     a {
@@ -43,12 +87,12 @@
       text-decoration: underline;
     }
 
-    /* ヘッダーを明るいグラデーションに */
+    /* ヘッダー（色は時間帯で変わる） */
     header {
-      background: linear-gradient(120deg, #ffedd5, #fee2e2);
+      background: var(--header-bg);
       color: var(--text-main);
       padding: 24px 16px 28px;
-      border-bottom: 1px solid #fed7aa;
+      border-bottom: 1px solid var(--header-border);
     }
 
     .header-inner {
@@ -66,9 +110,87 @@
 
     .title-block p {
       margin: 6px 0 0;
-      color: #92400e;
+      color: var(--header-sub);
       font-size: 0.98rem;
       font-weight: 500;
+    }
+
+    /* 挨拶と秋田の気温 */
+    .today {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--today-bg);
+      border: 1px solid var(--today-border);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .greeting {
+      flex: 1 1 240px;
+    }
+
+    .greeting-ja {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .greeting-en {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+    }
+
+    .today-meta {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .weather {
+      flex: 1 1 320px;
+    }
+
+    .weather-now {
+      font-size: 0.95rem;
+    }
+
+    .weather-now strong {
+      font-size: 1.25rem;
+    }
+
+    .weather-slots {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .slot {
+      flex: 1;
+      text-align: center;
+      padding: 4px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .slot .temp {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .slot.now {
+      background: var(--today-now);
+      border-color: var(--today-border);
+    }
+
+    .weather-credit {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: var(--text-sub);
     }
 
     nav {
@@ -82,8 +204,8 @@
       padding: 7px 12px;
       border-radius: 999px;
       background: rgba(255,255,255,0.9);
-      color: #92400e;
-      border: 1px solid rgba(248, 171, 101, 0.6);
+      color: var(--header-sub);
+      border: 1px solid var(--today-border);
       box-shadow: 0 2px 4px rgba(249, 115, 22, 0.10);
     }
 
@@ -205,7 +327,7 @@
       padding: 14px 16px 18px;
       font-size: 0.85rem;
       color: var(--text-sub);
-      background: linear-gradient(120deg, #fefce8, #f9fafb);
+      background: var(--footer-bg);
     }
 
     footer div {
@@ -217,7 +339,7 @@
     }
   </style>
 </head>
-<body>
+<body class="time-morning">
 
 <header>
   <div class="header-inner">
@@ -225,6 +347,30 @@
       <h1>数理データ科学研究室 <br> (Mathematical Data Science Laboratory)</h1>
       <!--<h2>松下 慎也 (Shin-ya Matsushita)</h2>-->
       <p>数理とAIを組み合わせて、『賢く動くシステム』を設計します</p>
+    </div>
+
+    <!-- 挨拶と秋田（由利本荘市）の気温. 中身は下の JavaScript が入れる -->
+    <div class="today" aria-live="polite">
+      <div class="greeting">
+        <div class="greeting-ja" id="greeting-ja">ようこそ</div>
+        <div class="greeting-en" id="greeting-en">Welcome</div>
+        <div class="today-meta" id="akita-time">秋田の時刻 / Time in Akita (JST)</div>
+      </div>
+      <div class="weather">
+        <div class="weather-now" id="weather-now">
+          秋田県由利本荘市の気温 / Temperature in Yurihonjo, Akita：読み込み中… / Loading…
+        </div>
+        <div class="weather-slots">
+          <div class="slot" id="slot-morning">朝 Morning<br><span class="muted">7:00</span><span class="temp" id="temp-morning">--</span></div>
+          <div class="slot" id="slot-day">昼 Noon<br><span class="muted">12:00</span><span class="temp" id="temp-day">--</span></div>
+          <div class="slot" id="slot-evening">晩 Evening<br><span class="muted">19:00</span><span class="temp" id="temp-evening">--</span></div>
+        </div>
+        <div class="weather-credit">
+          今日の予報 / Today's forecast. Weather data by
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>
+          (CC BY 4.0)
+        </div>
+      </div>
     </div>
 
     <nav>
@@ -258,7 +404,7 @@
                 <a href="https://www.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">
             秋田県立大学
           </a>
-         システム科学技術学部 
+         システム科学技術学部
          <a href="https://www.mse.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">
             経営システム工学科
           </a>
@@ -266,7 +412,7 @@
         秋田地域との連携や、海外の研究者との国際共同研究にも取り組んでいます。
       </p><br>
       <p>
-        Research interests: 
+        Research interests:
       </p>
       <div class="pill-list">
         <span class="pill">Control &amp; Information Systems</span>
@@ -296,7 +442,7 @@
       <h3>Selected publications</h3>
       <p>
         Full list is available on
-        <a href="https://researchmap.jp/read0132329" target="_blank" rel="noopener noreferrer">Researchmap</a>, 
+        <a href="https://researchmap.jp/read0132329" target="_blank" rel="noopener noreferrer">Researchmap</a>,
         <a href="https://scholar.google.com/citations?user=E6WMyXwAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         and
         <a href="https://nrid.nii.ac.jp/ja/nrid/1000020435449/" target="_blank" rel="noopener noreferrer">KAKEN</a>.
@@ -307,9 +453,9 @@
           <a href="https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/on-the-convergence-rate-of-the-krasnoselskiimann-iteration/4A3458CE7DE26ED2D70666FDD52B92A7" target="_blank" rel="noopener noreferrer">
             Paper
           </a>
-          selected for "The 2023 Mahoney-Neumann-Room Prize" 
+          selected for "The 2023 Mahoney-Neumann-Room Prize"
               <a href="https://www.cambridge.org/core/societies/australian-mathematical-society-austms/mahony-neumann-room-prize" target="_blank" rel="noopener noreferrer">
-            shortlist 
+            shortlist
           </a>
           (Australian Mathematical Society).
         </li>
@@ -367,7 +513,7 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
       <p>
         海外の理工系大学との共同研究・教員交流・学生交流を推進し、
         将来的なダブルディグリーや共同博士指導の枠組み構築を目指しています。<br><br>
-        国際交流活動実績 : 
+        国際交流活動実績 :
       </p>
       <ul>
        <li>
@@ -443,11 +589,11 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
         <a href="mailto:matsushita[at]akita-pu.ac.jp">matsushita[at]akita-pu.ac.jp</a><br>
         (@  <=  [at])
         <br><br>
-        Affiliation: <br> 
-        
+        Affiliation: <br>
+
           <a href="https://www.mse.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">
             Department of Management Science and Engineering
-          </a>,  
+          </a>,
         <br>
                     <a href="https://www.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">
             Akita Prefectural University
@@ -466,9 +612,109 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
   <div>
     <span>&copy; Shin-ya Matsushita</span>
     <span>This is a personal website and does not represent the official views of Akita Prefectural University.</span>
-    <span class="muted">Last updated: 2026.2.14</span>
+    <span class="muted">Last updated: 2026.12.4</span>
   </div>
 </footer>
+
+<!-- 時間帯（秋田＝日本時間）で背景色・挨拶を変え, 由利本荘市の気温を表示する -->
+<script>
+(function () {
+  "use strict";
+
+  // 本荘キャンパス付近（秋田県由利本荘市）の緯度・経度
+  var LAT = 39.39, LON = 140.06;
+  var WEATHER_URL =
+    "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
+    "&current=temperature_2m&hourly=temperature_2m&timezone=Asia%2FTokyo&forecast_days=1";
+
+  // 時間帯ごとの挨拶と表示
+  var PERIODS = {
+    morning: { ja: "おはようございます", en: "Good morning",   label: "朝 / Morning" },
+    day:     { ja: "こんにちは",         en: "Good afternoon", label: "昼 / Daytime" },
+    evening: { ja: "こんばんは",         en: "Good evening",   label: "晩 / Evening" }
+  };
+  var SLOT_HOURS = { morning: 7, day: 12, evening: 19 };
+
+  // 日本時間の今の年月日・時・分を取り出す（見ている人の端末の時刻帯によらない）
+  function akitaNow() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric",
+      hour: "numeric", minute: "2-digit", weekday: "short", hourCycle: "h23"
+    }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function (p) { o[p.type] = p.value; });
+    return {
+      month: Number(o.month), day: Number(o.day),
+      hour: Number(o.hour) % 24, minute: o.minute, weekday: o.weekday
+    };
+  }
+
+  // 朝 5:00〜10:59 / 昼 11:00〜16:59 / 晩 17:00〜4:59
+  function periodOf(hour) {
+    if (hour >= 5 && hour < 11) return "morning";
+    if (hour >= 11 && hour < 17) return "day";
+    return "evening";
+  }
+
+  // 確認用：URL の末尾に ?time=morning / day / evening を付けるとその時間帯で表示
+  function forcedPeriod() {
+    var m = /[?&]time=(morning|day|evening)\b/.exec(window.location.search);
+    return m ? m[1] : null;
+  }
+
+  var WEEKDAY_JA = { Sun: "日", Mon: "月", Tue: "火", Wed: "水", Thu: "木", Fri: "金", Sat: "土" };
+
+  function updatePeriod() {
+    var now = akitaNow();
+    var p = forcedPeriod() || periodOf(now.hour);
+    document.body.className = "time-" + p;
+    document.getElementById("greeting-ja").textContent = PERIODS[p].ja;
+    document.getElementById("greeting-en").textContent = PERIODS[p].en;
+    document.getElementById("akita-time").textContent =
+      "秋田は今 " + now.month + "月" + now.day + "日(" + WEEKDAY_JA[now.weekday] + ") " +
+      now.hour + ":" + now.minute + "（" + PERIODS[p].label + ", JST）";
+    ["morning", "day", "evening"].forEach(function (k) {
+      document.getElementById("slot-" + k).classList.toggle("now", k === p);
+    });
+  }
+
+  function fmt(t) {
+    return (typeof t === "number") ? t.toFixed(1) + " ℃" : "--";
+  }
+
+  function updateWeather() {
+    fetch(WEATHER_URL)
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        var now = data.current && data.current.temperature_2m;
+        document.getElementById("weather-now").innerHTML =
+          "秋田県由利本荘市の気温 / Temperature in Yurihonjo, Akita：<strong>" + fmt(now) + "</strong>";
+        var times = (data.hourly && data.hourly.time) || [];
+        var temps = (data.hourly && data.hourly.temperature_2m) || [];
+        Object.keys(SLOT_HOURS).forEach(function (k) {
+          var hh = ("0" + SLOT_HOURS[k]).slice(-2) + ":00";
+          var i = -1;
+          for (var j = 0; j < times.length; j++) {
+            if (times[j].slice(11, 16) === hh) { i = j; break; }
+          }
+          document.getElementById("temp-" + k).textContent = (i >= 0) ? fmt(temps[i]) : "--";
+        });
+      })
+      .catch(function () {
+        document.getElementById("weather-now").textContent =
+          "気温を取得できませんでした / Temperature is not available right now.";
+      });
+  }
+
+  updatePeriod();
+  updateWeather();
+  setInterval(updatePeriod, 60 * 1000);        // 時刻と時間帯は1分ごと
+  setInterval(updateWeather, 30 * 60 * 1000);  // 気温は30分ごと
+})();
+</script>
 
 </body>
 </html>
