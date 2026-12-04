@@ -155,10 +155,6 @@
       font-size: 0.95rem;
     }
 
-    .weather-now strong {
-      font-size: 1.25rem;
-    }
-
     .weather-slots {
       display: flex;
       gap: 6px;
@@ -180,6 +176,16 @@
       display: block;
       font-size: 1.05rem;
       font-weight: 700;
+    }
+
+    .slot .wx {
+      display: block;
+      font-size: 0.8rem;
+    }
+
+    .slot .wx-icon {
+      font-size: 1.3rem;
+      line-height: 1.3;
     }
 
     .slot.now {
@@ -358,12 +364,12 @@
       </div>
       <div class="weather">
         <div class="weather-now" id="weather-now">
-          秋田県由利本荘市の気温 / Temperature in Yurihonjo, Akita：読み込み中… / Loading…
+          秋田県由利本荘市の今日の天気と気温 / Today's weather in Yurihonjo, Akita
         </div>
         <div class="weather-slots">
-          <div class="slot" id="slot-morning">朝 Morning<br><span class="muted">7:00</span><span class="temp" id="temp-morning">--</span></div>
-          <div class="slot" id="slot-day">昼 Noon<br><span class="muted">12:00</span><span class="temp" id="temp-day">--</span></div>
-          <div class="slot" id="slot-evening">晩 Evening<br><span class="muted">19:00</span><span class="temp" id="temp-evening">--</span></div>
+          <div class="slot" id="slot-morning">朝 Morning<br><span class="muted">7:00</span><span class="wx" id="wx-morning">--</span><span class="temp" id="temp-morning">--</span></div>
+          <div class="slot" id="slot-day">昼 Noon<br><span class="muted">12:00</span><span class="wx" id="wx-day">--</span><span class="temp" id="temp-day">--</span></div>
+          <div class="slot" id="slot-evening">晩 Evening<br><span class="muted">19:00</span><span class="wx" id="wx-evening">--</span><span class="temp" id="temp-evening">--</span></div>
         </div>
         <div class="weather-credit">
           今日の予報 / Today's forecast. Weather data by
@@ -454,7 +460,7 @@
             Paper
           </a>
           selected for "The 2023 Mahoney-Neumann-Room Prize"
-              <a href="https://www.cambridge.org/core/societies/australian-mathematical-society-austms/mahony-neumann-room-prize" target="_blank" rel="noopener noreferrer">
+              <a href="https://x.com/cambUP_maths/status/1699407245878886889/photo/1" target="_blank" rel="noopener noreferrer">
             shortlist
           </a>
           (Australian Mathematical Society).
@@ -612,11 +618,11 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
   <div>
     <span>&copy; Shin-ya Matsushita</span>
     <span>This is a personal website and does not represent the official views of Akita Prefectural University.</span>
-    <span class="muted">Last updated: 2026.12.4</span>
+    <span class="muted">Last updated: 2026.12.5</span>
   </div>
 </footer>
 
-<!-- 時間帯（秋田＝日本時間）で背景色・挨拶を変え, 由利本荘市の気温を表示する -->
+<!-- 時間帯（秋田＝日本時間）で背景色・挨拶を変え, 由利本荘市の天気と気温を表示する -->
 <script>
 (function () {
   "use strict";
@@ -625,7 +631,7 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
   var LAT = 39.39, LON = 140.06;
   var WEATHER_URL =
     "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
-    "&current=temperature_2m&hourly=temperature_2m&timezone=Asia%2FTokyo&forecast_days=1";
+    "&hourly=temperature_2m,weather_code&timezone=Asia%2FTokyo&forecast_days=1";
 
   // 時間帯ごとの挨拶と表示
   var PERIODS = {
@@ -678,6 +684,30 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
     });
   }
 
+  // 天気コード（WMO）→ 絵・日本語・英語
+  function weatherOf(code) {
+    if (code === 0) return ["☀️", "快晴", "Clear"];
+    if (code === 1) return ["🌤️", "晴れ", "Sunny"];
+    if (code === 2) return ["⛅", "晴れ時々くもり", "Partly cloudy"];
+    if (code === 3) return ["☁️", "くもり", "Cloudy"];
+    if (code === 45 || code === 48) return ["🌫️", "霧", "Fog"];
+    if (code >= 51 && code <= 57) return ["🌦️", "霧雨", "Drizzle"];
+    if (code >= 61 && code <= 67) return ["🌧️", "雨", "Rain"];
+    if (code >= 71 && code <= 77) return ["🌨️", "雪", "Snow"];
+    if (code >= 80 && code <= 82) return ["🌦️", "にわか雨", "Showers"];
+    if (code === 85 || code === 86) return ["🌨️", "にわか雪", "Snow showers"];
+    if (code >= 95) return ["⛈️", "雷雨", "Thunderstorm"];
+    return null;
+  }
+
+  function showWeather(k, code) {
+    var el = document.getElementById("wx-" + k);
+    var w = (typeof code === "number") ? weatherOf(code) : null;
+    el.innerHTML = w
+      ? '<span class="wx-icon" aria-hidden="true">' + w[0] + "</span><br>" + w[1] + " / " + w[2]
+      : "--";
+  }
+
   function fmt(t) {
     return (typeof t === "number") ? t.toFixed(1) + " ℃" : "--";
   }
@@ -689,11 +719,9 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
         return r.json();
       })
       .then(function (data) {
-        var now = data.current && data.current.temperature_2m;
-        document.getElementById("weather-now").innerHTML =
-          "秋田県由利本荘市の気温 / Temperature in Yurihonjo, Akita：<strong>" + fmt(now) + "</strong>";
         var times = (data.hourly && data.hourly.time) || [];
         var temps = (data.hourly && data.hourly.temperature_2m) || [];
+        var codes = (data.hourly && data.hourly.weather_code) || [];
         Object.keys(SLOT_HOURS).forEach(function (k) {
           var hh = ("0" + SLOT_HOURS[k]).slice(-2) + ":00";
           var i = -1;
@@ -701,11 +729,16 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
             if (times[j].slice(11, 16) === hh) { i = j; break; }
           }
           document.getElementById("temp-" + k).textContent = (i >= 0) ? fmt(temps[i]) : "--";
+          showWeather(k, (i >= 0) ? codes[i] : null);
         });
       })
       .catch(function () {
         document.getElementById("weather-now").textContent =
           "気温を取得できませんでした / Temperature is not available right now.";
+        ["morning", "day", "evening"].forEach(function (k) {
+          document.getElementById("temp-" + k).textContent = "--";
+          showWeather(k, null);
+        });
       });
   }
 
