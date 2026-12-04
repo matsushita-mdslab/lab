@@ -2,8 +2,19 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>Mathematical Data Science Laboratory </title>
+  <title>数理データ科学研究室 | Mathematical Data Science Laboratory</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 検索結果・SNS で共有したときの説明とタブのアイコン -->
+  <meta name="description" content="秋田県立大学 経営システム工学科 松下慎也の研究室。最適化・不動点理論・単調作用素を基盤に、データサイエンス・情報システム・制御への応用研究に取り組んでいます。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="数理データ科学研究室 | Mathematical Data Science Laboratory">
+  <meta property="og:description" content="Mathematical Data Science Laboratory, Akita Prefectural University: optimization and fixed point methods for data science, information systems and control.">
+  <meta property="og:url" content="https://matsushita-mdslab.github.io/lab/">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://matsushita-mdslab.github.io/lab/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f97316'/%3E%3Ctext x='32' y='47' font-size='42' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='white'%3E%CE%A3%3C/text%3E%3C/svg%3E">
 
   <!-- 明るい雰囲気のレスポンシブデザイン用CSS -->
   <style>
@@ -14,7 +25,7 @@
       --card-bg: #ffffff;
       --accent: #f97316;          /* オレンジ */
       --accent-soft: #ffedd5;
-      --accent-strong: #ea580c;
+      --accent-strong: #c2410c;   /* リンクの文字（白の上で読みやすい濃さ） */
       --text-main: #1f2933;
       --text-sub: #5f6c80;
       --border-soft: #e5e7eb;
@@ -70,11 +81,13 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      /* 日本語は OS ごとの読みやすい字体（Mac：ヒラギノ, Windows：游ゴシック・メイリオ） */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+        "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
       background: var(--page-bg);
       background-attachment: fixed;
       color: var(--text-main);
-      line-height: 1.7;
+      line-height: 1.8;
       transition: background 0.6s ease;
     }
 
@@ -244,6 +257,13 @@
       box-shadow: 0 2px 4px rgba(249, 115, 22, 0.10);
     }
 
+    /* 今読んでいる欄のボタン */
+    nav a.active {
+      background: var(--today-now);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
     nav a:hover {
       background: #fffbeb;
       text-decoration: none;
@@ -300,23 +320,57 @@
       padding-left: 8px;
     }
 
+    /* 小見出し：本文と同じ濃さにし, 頭に小さな印 */
     .card h3 {
       margin-top: 12px;
       margin-bottom: 6px;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .card h3::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      vertical-align: middle;
+    }
+
+    /* 日本語を文節の切れ目で折り返す（対応するブラウザのみ） */
+    h1, h2, h3, p, li {
+      word-break: auto-phrase;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    /* 一覧の2段目（授業の日本語名など） */
+    .card li .sub {
+      display: block;
+      font-size: 0.88rem;
       color: var(--text-sub);
+    }
+
+    /* 大事な言葉：太字＋蛍光ペン */
+    .card strong {
+      font-weight: 700;
+      background: linear-gradient(transparent 62%, var(--accent-soft) 62%);
     }
 
     /* 段落・箇条書き・小見出しの間の余白（<br> は使わずここでそろえる） */
     .card p {
       margin: 0 0 12px;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     .card ul {
-      margin: 0 0 14px 18px;
+      margin: 0 0 14px 20px;
       padding: 0;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     .card li {
@@ -573,7 +627,7 @@
     <a href="#about">About / 略歴</a>
     <a href="#research">Research / 研究</a>
     <a href="#teaching">Teaching / 教育</a>
-    <a href="#engagement">Regional &amp; International</a>
+    <a href="#engagement">International / 国際連携</a>
     <a href="#students">For Students</a>
     <a href="#contact">Contact</a>
   </div>
@@ -588,14 +642,6 @@
       <p>数理データ科学研究室では、応用数学を基盤に、データサイエンス・情報システム・制御への応用研究に取り組んでいます。</p>
       <p>研究室を主宰する<a href="https://researchmap.jp/read0132329" target="_blank" rel="noopener noreferrer">松下 慎也</a>は、<a href="https://www.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">秋田県立大学</a>システム科学技術学部<a href="https://www.mse.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">経営システム工学科</a>の教員として、研究・教育のほか、秋田地域との連携や海外の研究者との国際共同研究も進めています。</p>
       <p class="en-intro" lang="en">We develop optimization and fixed point methods and apply them to data science, information systems and control, in collaboration with partners in Akita and abroad.</p>
-      <p>Research interests:</p>
-      <div class="pill-list">
-        <span class="pill">Control &amp; Information Systems</span>
-        <span class="pill">Convex / Nonconvex Optimization</span>
-        <span class="pill">AI-Assisted Proof</span>
-        <span class="pill">Monotone Operators</span>
-        <span class="pill">Fixed Point Theory</span>
-      </div>
     </section>
 
     <section id="research" class="card">
@@ -607,8 +653,9 @@
         <li>Sparse Optimal Control and Variational Inequalities</li>
         <li>Convex and Nonconvex Optimization Algorithms</li>
         <li>Fixed Point Theory and Monotone Operators in Hilbert Spaces</li>
+        <li>AI-Assisted Proof</li>
       </ul>
-      <p>これらの理論的研究を通じて、データ解析・制御・情報システムにおける「安定で高速なアルゴリズム」の設計を目指しています。</p>
+      <p>これらの理論的研究を通じて、データ解析・制御・情報システムにおける<strong>「安定で高速なアルゴリズム」</strong>の設計を目指しています。</p>
 
       <h3>Selected publications</h3>
       <p>
@@ -633,15 +680,15 @@
 
       <h3>Current courses</h3>
       <ul>
-        <li>Advanced Mathematical Optimization (Graduate course) / 数理最適化特論 (大学院)</li>
-        <li>Optimization Methods II (Undergraduate course) / 最適化手法II (学部)</li>
-        <li>Mathematical Statistics II (Undergraduate course) / 数理統計II (学部)</li>
-        <li>Database (Undergraduate course) / データベース (学部)</li>
-        <li>Linear Algebra I (Undergraduate course) / 線形代数I (学部)</li>
+        <li>Advanced Mathematical Optimization (Graduate)<span class="sub">数理最適化特論（大学院）</span></li>
+        <li>Optimization Methods II (Undergraduate)<span class="sub">最適化手法II（学部）</span></li>
+        <li>Mathematical Statistics II (Undergraduate)<span class="sub">数理統計II（学部）</span></li>
+        <li>Database (Undergraduate)<span class="sub">データベース（学部）</span></li>
+        <li>Linear Algebra I (Undergraduate)<span class="sub">線形代数I（学部）</span></li>
       </ul>
 
       <h3>Teaching philosophy</h3>
-      <p>教育方針は「理論と実装の両立」です。数理モデルに基づく解析を重視し、それをアルゴリズムとして実装してデータで動かすところまでを一連の流れとして指導します。</p>
+      <p>教育方針は<strong>「理論と実装の両立」</strong>です。数理モデルに基づく解析を重視し、それをアルゴリズムとして実装してデータで動かすところまでを一連の流れとして指導します。</p>
       <p>地方大学からでも、世界水準の研究や国際共同研究に触れられることを学生に体験してもらいたいと考えています。</p>
       <p>生成AIは、文献探索やコード案づくりを助ける補助ツールとして使います。考えること・判断することは自分で行い、AIの出力を鵜呑みにせず数理的な妥当性や再現性を自分で検証する習慣を身につけることを、重要な教育目標の一つとしています。</p>
     </section>
@@ -652,9 +699,8 @@
   <div class="side-column">
 
     <section id="engagement" class="card">
-      <h2>Regional &amp; International / 地域・国際連携</h2>
+      <h2>International / 国際連携</h2>
 
-      <h3>International collaboration（国際連携）</h3>
       <p>海外の理工系大学との共同研究・教員交流・学生交流を推進し、将来的なダブルディグリーや共同博士指導の枠組み構築を目指しています。</p>
       <p>国際交流活動実績（新しい順）:</p>
       <ul class="dated-list">
@@ -665,7 +711,7 @@
         </li>
         <li>
           <span class="date">Apr. 2026</span>
-          <a href="https://www.facebook.com/photo/?fbid=1474135601168861&amp;set=a.460461449202953&amp;__cft__[0]=AZaw5-cumGMhcqs-_BkWdgQ0uaDri2RxyyysFr-kQavP0Z7TGhU072a3k5TYpWW9Yj9g4y4ULywQfIrf3RxQLoj4kP-_BqCh50309kcjExD6Pldyzr9Wv3rQxhynvQ_wRtCGv8lrdgD2bW_3pMTNvKxlLR5bjg8xPNX_5fjnPXNRnc8ovJPj4_QNrJKhYgpnymA&amp;__tn__=EH-R" target="_blank" rel="noopener noreferrer">Chairperson, Master's Thesis Defense for Mr. Jedasapong Pio-on</a>
+          <a href="https://www.facebook.com/photo/?fbid=1474135601168861&amp;set=a.460461449202953" target="_blank" rel="noopener noreferrer">Chairperson, Master's Thesis Defense for Mr. Jedasapong Pio-on</a>
           (Khon Kaen University, Thailand)
         </li>
         <li>
@@ -696,7 +742,7 @@
       <p class="en-intro" lang="en">Students, including international students, are welcome. We value both theory and implementation. Feel free to contact me by email.</p>
 
       <h3>研究室で取り組むこと</h3>
-      <p>理論だけでなく、Python や MATLAB によるアルゴリズムの実装・数値実験も重視します。</p>
+      <p>理論だけでなく、Python を中心としたアルゴリズムの実装・数値実験も重視します。</p>
       <ul>
         <li>数式でモデル化し、プログラムとして動かす一連のプロセスの習得</li>
         <li>最適化アルゴリズムの設計と実装</li>
@@ -704,7 +750,7 @@
       </ul>
 
       <h3>歓迎する学生像</h3>
-      <p>生成AIも積極的に活用しますが、数式による議論や証明、数値実験の設計・解釈といった核心部分は自分で考え抜く姿勢を重視しています。次のような学生を歓迎します。</p>
+      <p>生成AIも積極的に活用しますが、数式による議論や証明、数値実験の設計・解釈といった核心部分は<strong>自分で考え抜く姿勢</strong>を重視しています。次のような学生を歓迎します。</p>
       <ul>
         <li>数理科学（数理統計・最適化など）やその応用に興味があり、理論と応用の両方に取り組んでみたい人</li>
         <li>海外の研究者・学生たちと協力して研究を推進したい人</li>
@@ -748,7 +794,7 @@
   <div>
     <span>&copy; Shin-ya Matsushita</span>
     <span>This is a personal website and does not represent the official views of Akita Prefectural University.</span>
-    <span class="muted">Last updated: 2026.12.5</span>
+    <span class="muted">Last updated: <span id="last-updated">2026.12.5</span></span>
   </div>
 </footer>
 
@@ -884,6 +930,38 @@
       e.preventDefault();
       window.location.href = "mailto:" + "matsushita" + "\u0040" + "akita-pu.ac.jp";
     });
+  }
+
+  // 最終更新：GitHub Pages がファイルを公開した日時（取れなければ手で書いた日付のまま）
+  var lm = new Date(document.lastModified);
+  if (!isNaN(lm) && Date.now() - lm.getTime() > 60 * 1000) {
+    var d = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric"
+    }).formatToParts(lm);
+    var o = {};
+    d.forEach(function (p) { o[p.type] = p.value; });
+    document.getElementById("last-updated").textContent = o.year + "." + o.month + "." + o.day;
+  }
+
+  // ナビ：今読んでいる欄のボタンに色を付ける
+  var navLinks = document.querySelectorAll(".site-nav a");
+  if ("IntersectionObserver" in window) {
+    var visible = {};
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+      var current = null;
+      for (var i = 0; i < navLinks.length; i++) {
+        var id = navLinks[i].getAttribute("href").slice(1);
+        if (visible[id]) { current = id; break; }
+      }
+      for (var j = 0; j < navLinks.length; j++) {
+        navLinks[j].classList.toggle("active", navLinks[j].getAttribute("href") === "#" + current);
+      }
+    }, { rootMargin: "-70px 0px -55% 0px" });
+    for (var k = 0; k < navLinks.length; k++) {
+      var sec = document.getElementById(navLinks[k].getAttribute("href").slice(1));
+      if (sec) observer.observe(sec);
+    }
   }
 
   updatePeriod();
