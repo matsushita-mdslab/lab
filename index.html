@@ -411,6 +411,15 @@
       font-weight: 600;
     }
 
+    .dated-list .date.open {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .news-list li {
+      margin-bottom: 10px;
+    }
+
     .contact-label {
       display: block;
       font-weight: 600;
@@ -624,6 +633,7 @@
 <!-- ナビ：下へ読み進めても画面の上に残る -->
 <nav class="site-nav" aria-label="ページ内の移動">
   <div class="nav-inner">
+    <a href="#news">News</a>
     <a href="#about">About / 略歴</a>
     <a href="#research">Research / 研究</a>
     <a href="#teaching">Teaching / 教育</a>
@@ -636,6 +646,23 @@
 <main>
   <!-- メインカラム -->
   <div>
+
+    <section id="news" class="card">
+      <h2>News / お知らせ</h2>
+      <ul class="dated-list news-list">
+        <li data-until="2027-01-07">
+          <span class="date open">募集中 / Open</span>
+          <a href="https://www.akita-pu.ac.jp/about/saiyo/9553" target="_blank" rel="noopener noreferrer">経営システム工学科 助教（1名）の公募</a>
+          を行っています。採用予定日 2027年10月1日、応募締め切り 2027年1月7日（必着）。
+          <span class="sub" lang="en">Job opening: Assistant Professor, Department of Management Science and Engineering (start: Oct. 1, 2027; deadline: Jan. 7, 2027).</span>
+        </li>
+        <li>
+          <span class="date">Nov. 2026</span>
+          RIMS 共同研究（公開型）「関数空間論とその周辺」（京都大学数理解析研究所, 2026年11月17日）で講演しました。
+          <span class="sub" lang="en">Talk: "Convergence analysis of proximal-type algorithms", RIMS Workshop, Kyoto University, Nov. 17, 2026.</span>
+        </li>
+      </ul>
+    </section>
 
     <section id="about" class="card">
       <h2>About / 略歴</h2>
@@ -962,6 +989,13 @@
       var sec = document.getElementById(navLinks[k].getAttribute("href").slice(1));
       if (sec) observer.observe(sec);
     }
+  }
+
+  // News：締め切り（data-until, 日本時間）を過ぎた項目は出さない
+  var todayKey = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());  // 例：2026-12-05
+  var limited = document.querySelectorAll("[data-until]");
+  for (var n = 0; n < limited.length; n++) {
+    if (todayKey > limited[n].getAttribute("data-until")) limited[n].style.display = "none";
   }
 
   updatePeriod();
