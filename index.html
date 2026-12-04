@@ -635,9 +635,9 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
 
   // 時間帯ごとの挨拶と表示
   var PERIODS = {
-    morning: { ja: "おはようございます", en: "Good morning",   label: "朝 / Morning" },
+    morning: { ja: "おはよう",           en: "Good morning",   label: "朝 / Morning" },
     day:     { ja: "こんにちは",         en: "Good afternoon", label: "昼 / Daytime" },
-    evening: { ja: "こんばんは",         en: "Good evening",   label: "晩 / Evening" }
+    evening: { ja: "おやすみなさい",     en: "Good night",     label: "晩 / Evening" }
   };
   var SLOT_HOURS = { morning: 7, day: 12, evening: 19 };
 
@@ -674,8 +674,13 @@ AIの出力を鵜呑みにせず、数理的な妥当性や再現性を自分の
     var now = akitaNow();
     var p = forcedPeriod() || periodOf(now.hour);
     document.body.className = "time-" + p;
-    document.getElementById("greeting-ja").textContent = PERIODS[p].ja;
-    document.getElementById("greeting-en").textContent = PERIODS[p].en;
+    // 晩のうち 17:00〜19:59 は「こんばんは」, 20:00〜4:59 は「おやすみなさい」
+    var g = PERIODS[p];
+    if (p === "evening" && now.hour >= 17 && now.hour < 20) {
+      g = { ja: "こんばんは", en: "Good evening" };
+    }
+    document.getElementById("greeting-ja").textContent = g.ja;
+    document.getElementById("greeting-en").textContent = g.en;
     document.getElementById("akita-time").textContent =
       "秋田は今 " + now.month + "月" + now.day + "日(" + WEEKDAY_JA[now.weekday] + ") " +
       now.hour + ":" + now.minute + "（" + PERIODS[p].label + ", JST）";
