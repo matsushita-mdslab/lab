@@ -349,6 +349,8 @@
     }
 
     /* 一覧の2段目（授業の日本語名など） */
+    .nowrap { white-space: nowrap; }
+
     .card li .sub {
       display: block;
       font-size: 0.88rem;
@@ -874,9 +876,9 @@
 
       <h3>Research themes</h3>
       <ul>
-        <li>Convex and Nonconvex Optimization Algorithms for Learning, Estimation, and Sparse Control</li>
-        <li>Fixed Point Theory, Monotone Operators, and Variational Inequalities</li>
-        <li>AI-Assisted Proof</li>
+        <li>Convex and Nonconvex Optimization Algorithms for Learning, Estimation, and Sparse Control<span class="sub">学習・推定・スパース制御のための凸／非凸最適化アルゴリズム</span></li>
+        <li>Fixed Point Theory, Monotone Operators, and Variational Inequalities<span class="sub">不動点理論・単調作用素・変分不等式</span></li>
+        <li>AI-Assisted Proof<span class="sub">AIを活用した証明</span></li>
       </ul>
       <p>目指すのは、<strong>「安定で高速なアルゴリズム」</strong>の設計です。</p>
 
@@ -890,8 +892,7 @@
       </p>
       <ul>
         <li>
-          <a href="https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/on-the-convergence-rate-of-the-krasnoselskiimann-iteration/4A3458CE7DE26ED2D70666FDD52B92A7" target="_blank" rel="noopener noreferrer">Paper</a>:
-          S. Matsushita, "On the convergence rate of the Krasnosel'skiĭ–Mann iteration",
+          S. Matsushita, "<a href="https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/on-the-convergence-rate-of-the-krasnoselskiimann-iteration/4A3458CE7DE26ED2D70666FDD52B92A7" target="_blank" rel="noopener noreferrer">On the convergence rate of the <span class="nowrap">Krasnosel'skiĭ–Mann</span> iteration</a>",
           <em>Bull. Aust. Math. Soc.</em> 96 (2017), 162–170.<br>
           Selected for the 2023 Mahony-Neumann-Room Prize
           <a href="https://x.com/cambUP_maths/status/1699407245878886889/photo/1" target="_blank" rel="noopener noreferrer">shortlist</a>
@@ -914,7 +915,7 @@
 
       <h3>Teaching philosophy</h3>
       <p>教育方針は<strong>「理論と実装の両立」</strong>です。数理モデルで考え、アルゴリズムを作り、データで動かすまでを指導します。</p>
-      <p>地方大学からでも、世界水準の研究や国際共同研究に触れられることを学生に体験してもらいたいと考えています。</p>
+      <p>地方大学からでも、世界水準の研究や国際共同研究に触れる機会を学生につくりたいと考えています。</p>
       <p>生成AIの出力は鵜呑みにせず、正しさを自分で確かめる習慣を大切にしています。</p>
     </section>
 
@@ -1007,7 +1008,7 @@
       </p>
       <p class="contact-item">
         <span class="contact-label">Address:</span>
-        84-4 Ebinokuchi, Tsuchiya, Yurihonjo, Akita 015-0055, Japan
+        84-4 Ebinokuchi, Tsuchiya, Yurihonjo, Akita <span class="nowrap">015-0055</span>, Japan
       </p>
       <p class="muted">Prospective students and collaborators are welcome to contact me by email.</p>
     </section>
