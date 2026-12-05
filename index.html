@@ -1078,9 +1078,9 @@
     var now = akitaNow();
     var p = forcedPeriod() || periodOf(now.hour);
     document.body.className = "time-" + p;
-    // 晩のうち 17:00〜19:59 は「こんばんは」, 20:00〜4:59 は「おやすみなさい」
+    // 晩のうち 17:00〜20:59 は「こんばんは」, 21:00〜4:59 は「おやすみなさい」
     var g = PERIODS[p];
-    if (p === "evening" && now.hour >= 17 && now.hour < 20) {
+    if (p === "evening" && now.hour >= 17 && now.hour < 21) {
       g = { ja: "こんばんは", en: "Good evening" };
     }
     document.getElementById("greeting-ja").textContent = g.ja;
