@@ -2,6 +2,17 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <!-- 言葉（日本語／English）：前に選んだ言葉, なければブラウザの言葉（日本語以外は英語）. 確認用に ?lang=ja / ?lang=en -->
+  <script>
+    (function () {
+      var l = null, m = /[?&]lang=(ja|en)\b/.exec(location.search);
+      if (m) l = m[1];
+      else { try { l = localStorage.getItem("lab-lang"); } catch (e) {} }
+      if (l !== "ja" && l !== "en") l = /^ja\b/i.test(navigator.language || "") ? "ja" : "en";
+      document.documentElement.className = "ui-" + l;
+      document.documentElement.lang = l;
+    })();
+  </script>
   <title>数理データ科学研究室 | Mathematical Data Science Laboratory</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -689,6 +700,52 @@
       }
     }
 
+    /* 言葉の切り替え：選んだ方の文だけを出す（data-l="ja" / "en"） */
+    html.ui-ja [data-l="en"],
+    html.ui-en [data-l="ja"] {
+      display: none !important;
+    }
+
+    .lang-switch {
+      margin-left: auto;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-self: center;
+      border: 1px solid var(--header-border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .lang-switch button {
+      font: inherit;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border: 0;
+      background: transparent;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .lang-switch button:focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: -2px;
+    }
+
+    /* スマホではメニューが横にすべるので, 切り替えを先頭に置いて いつも見えるように */
+    @media (max-width: 600px) {
+      .lang-switch {
+        order: -1;
+        margin-left: 0;
+      }
+    }
+
     /* ページの上へ戻るボタン */
     .to-top {
       position: fixed;
@@ -914,30 +971,27 @@
 <header>
   <div class="header-inner">
     <div class="title-block">
-      <h1>数理データ科学研究室<span class="title-en">(Mathematical Data Science Laboratory)</span></h1>
+      <h1><span data-l="ja">数理データ科学研究室<span class="title-en">(Mathematical Data Science Laboratory)</span></span><span data-l="en" lang="en">Mathematical Data Science Laboratory</span></h1>
       <!--<h2>松下 慎也 (Shin-ya Matsushita)</h2>-->
-      <p>数理とAIで最適な解を探す研究をしています</p>
+      <p><span data-l="ja">数理とAIで最適な解を探す研究をしています</span><span data-l="en" lang="en">Finding optimal solutions with mathematics and AI</span></p>
     </div>
 
-    <!-- 挨拶と秋田（由利本荘市）の気温. 中身は下の JavaScript が入れる -->
+    <!-- 挨拶と秋田（由利本荘市）の気温. 中身は下の JavaScript が入れる（選んだ言葉で） -->
     <div class="today" aria-live="polite">
       <div class="greeting">
         <div class="greeting-ja" id="greeting-ja">ようこそ</div>
-        <div class="greeting-en" id="greeting-en">Welcome</div>
         <div class="greeting-tomorrow" id="greeting-tomorrow" hidden></div>
-        <div class="today-meta" id="akita-time">秋田の時刻 / Time in Akita (JST)</div>
+        <div class="today-meta" id="akita-time">秋田の時刻（JST）</div>
       </div>
       <div class="weather">
-        <div class="weather-now" id="weather-now">
-          秋田県由利本荘市の今日の天気と気温<span class="hide-sp"> / Today's weather in Yurihonjo, Akita</span>
-        </div>
+        <div class="weather-now" id="weather-now"><span data-l="ja">秋田県由利本荘市の今日の天気と気温</span><span data-l="en" lang="en">Today's weather in Yurihonjo, Akita</span></div>
         <div class="weather-slots">
-          <div class="slot" id="slot-morning"><span class="slot-name">朝<span class="slot-en"> Morning</span></span><span class="slot-time muted">7:00</span><span class="wx" id="wx-morning">--</span><span class="temp" id="temp-morning">--</span></div>
-          <div class="slot" id="slot-day"><span class="slot-name">昼<span class="slot-en"> Noon</span></span><span class="slot-time muted">12:00</span><span class="wx" id="wx-day">--</span><span class="temp" id="temp-day">--</span></div>
-          <div class="slot" id="slot-evening"><span class="slot-name">晩<span class="slot-en"> Evening</span></span><span class="slot-time muted">19:00</span><span class="wx" id="wx-evening">--</span><span class="temp" id="temp-evening">--</span></div>
+          <div class="slot" id="slot-morning"><span class="slot-name"><span data-l="ja">朝</span><span data-l="en" lang="en">Morning</span></span><span class="slot-time muted">7:00</span><span class="wx" id="wx-morning">--</span><span class="temp" id="temp-morning">--</span></div>
+          <div class="slot" id="slot-day"><span class="slot-name"><span data-l="ja">昼</span><span data-l="en" lang="en">Noon</span></span><span class="slot-time muted">12:00</span><span class="wx" id="wx-day">--</span><span class="temp" id="temp-day">--</span></div>
+          <div class="slot" id="slot-evening"><span class="slot-name"><span data-l="ja">晩</span><span data-l="en" lang="en">Evening</span></span><span class="slot-time muted">19:00</span><span class="wx" id="wx-evening">--</span><span class="temp" id="temp-evening">--</span></div>
         </div>
         <div class="weather-credit">
-          今日の予報 / Today's forecast. Weather data by
+          <span data-l="ja">今日の予報. 気象データ：</span><span data-l="en" lang="en">Today's forecast. Weather data by</span>
           <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>
           (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>)
         </div>
@@ -947,17 +1001,20 @@
   </div>
 </header>
 
-<!-- ナビ：下へ読み進めても画面の上に残る -->
-<nav class="site-nav" aria-label="ページ内の移動">
+<!-- ナビ：下へ読み進めても画面の上に残る. 右はしに言葉の切り替え -->
+<nav class="site-nav" aria-label="ページ内の移動 / Page navigation">
   <div class="nav-inner">
-    <a href="#news">News</a>
-    <a href="#about">About / 略歴</a>
-    <a href="#members">Members / メンバー</a>
-    <a href="#research">Research / 研究</a>
-    <a href="#teaching">Teaching / 教育</a>
-    <a href="#engagement">International / 国際連携</a>
-    <a href="#students">For Students</a>
-    <a href="#contact">Contact</a>
+    <a href="#news"><span data-l="ja">お知らせ</span><span data-l="en" lang="en">News</span></a>
+    <a href="#about"><span data-l="ja">略歴</span><span data-l="en" lang="en">About</span></a>
+    <a href="#members"><span data-l="ja">メンバー</span><span data-l="en" lang="en">Members</span></a>
+    <a href="#research"><span data-l="ja">研究</span><span data-l="en" lang="en">Research</span></a>
+    <a href="#teaching"><span data-l="ja">教育</span><span data-l="en" lang="en">Teaching</span></a>
+    <a href="#engagement"><span data-l="ja">国際連携</span><span data-l="en" lang="en">International</span></a>
+    <a href="#students"><span data-l="ja">研究室希望の方へ</span><span data-l="en" lang="en">For Students</span></a>
+    <a href="#contact"><span data-l="ja">連絡先</span><span data-l="en" lang="en">Contact</span></a>
+    <div class="lang-switch" role="group" aria-label="言葉 / Language">
+      <button type="button" data-set-lang="ja" lang="ja">日本語</button><button type="button" data-set-lang="en" lang="en">English</button>
+    </div>
   </div>
 </nav>
 
@@ -965,55 +1022,61 @@
   <!-- メインカラム -->
   <div>
 
+    <!-- 文は日本語（data-l="ja"）と英語（data-l="en"）の組. 選んだ方だけが出る（試行版 2026-12-10） -->
     <section id="news" class="card">
-      <h2>News / お知らせ</h2>
+      <h2><span data-l="ja">お知らせ</span><span data-l="en" lang="en">News</span></h2>
       <ul class="dated-list news-list">
         <li data-until="2027-01-07">
-          <span class="date open">募集中 / Open</span>
-          <a href="https://www.akita-pu.ac.jp/about/saiyo/9553" target="_blank" rel="noopener noreferrer">経営システム工学科 助教（1名）の公募</a>を行っています。採用予定日 2027年10月1日、応募締め切り 2027年1月7日（必着）。
-          <span class="sub" lang="en">Job opening: Assistant Professor, Department of Management Science and Engineering (start: Oct. 1, 2027; deadline: Jan. 7, 2027).</span>
+          <span class="date open"><span data-l="ja">募集中</span><span data-l="en" lang="en">Open</span></span>
+          <span data-l="ja"><a href="https://www.akita-pu.ac.jp/about/saiyo/9553" target="_blank" rel="noopener noreferrer">経営システム工学科 助教（1名）の公募</a>を行っています。採用予定日 2027年10月1日、応募締め切り 2027年1月7日（必着）。</span>
+          <span data-l="en" lang="en"><a href="https://www.akita-pu.ac.jp/about/saiyo/9553" target="_blank" rel="noopener noreferrer">Job opening: Assistant Professor</a>, Department of Management Science and Engineering (start: Oct. 1, 2027; deadline: Jan. 7, 2027).</span>
         </li>
         <li>
-          <span class="date">Nov. 2026</span>
-          RIMS 共同研究（公開型）「関数空間論とその周辺」（京都大学数理解析研究所、2026年11月17日）で講演しました。
-          <span class="sub" lang="en">Talk: "Convergence analysis of proximal-type algorithms", RIMS Workshop, Kyoto University, Nov. 17, 2026.</span>
+          <span class="date"><span data-l="ja">2026年11月</span><span data-l="en" lang="en">Nov. 2026</span></span>
+          <span data-l="ja">RIMS 共同研究（公開型）「関数空間論とその周辺」（京都大学数理解析研究所、2026年11月17日）で講演しました。</span>
+          <span data-l="en" lang="en">Talk: "Convergence analysis of proximal-type algorithms", RIMS Workshop, Kyoto University, Nov. 17, 2026.</span>
         </li>
         <li>
-          <span class="date">Jun. 2026</span>
-          <a href="https://web-pamphlet.jp/akita-pu/2027p/book.pdf#page=70" target="_blank" rel="noopener noreferrer">秋田県立大学 大学案内 2027</a>に、本研究室の学生の記事が掲載されました。
-          <span class="sub" lang="en">A student of our lab is featured in the Akita Prefectural University Guide 2027.</span>
+          <span class="date"><span data-l="ja">2026年6月</span><span data-l="en" lang="en">Jun. 2026</span></span>
+          <span data-l="ja"><a href="https://web-pamphlet.jp/akita-pu/2027p/book.pdf#page=70" target="_blank" rel="noopener noreferrer">秋田県立大学 大学案内 2027</a>に、本研究室の学生の記事が掲載されました。</span>
+          <span data-l="en" lang="en">A student of our lab is featured in the <a href="https://web-pamphlet.jp/akita-pu/2027p/book.pdf#page=70" target="_blank" rel="noopener noreferrer">Akita Prefectural University Guide 2027</a>.</span>
         </li>
       </ul>
     </section>
 
     <section id="about" class="card">
-      <h2>About / 略歴</h2>
-      <p>最適化を中心とした応用数学をもとに、データサイエンス・情報システム・制御への応用を研究しています。</p>
-      <p>主宰は<a href="https://www.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">秋田県立大学</a>システム科学技術学部<a href="https://www.mse.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">経営システム工学科</a>の<a href="https://researchmap.jp/read0132329" target="_blank" rel="noopener noreferrer">松下 慎也</a>です。秋田や海外の研究者と連携して研究を進めています。</p>
-      <p class="en-intro" lang="en">We develop optimization and fixed point methods and apply them to data science, information systems and control, in collaboration with partners in Akita and abroad.</p>
+      <h2><span data-l="ja">略歴</span><span data-l="en" lang="en">About</span></h2>
+      <div data-l="ja">
+        <p>最適化を中心とした応用数学をもとに、データサイエンス・情報システム・制御への応用を研究しています。</p>
+        <p>主宰は<a href="https://www.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">秋田県立大学</a>システム科学技術学部<a href="https://www.mse.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">経営システム工学科</a>の<a href="https://researchmap.jp/read0132329" target="_blank" rel="noopener noreferrer">松下 慎也</a>です。秋田や海外の研究者と連携して研究を進めています。</p>
+      </div>
+      <div data-l="en" lang="en">
+        <p>We develop optimization and fixed point methods and apply them to data science, information systems and control.</p>
+        <p>The lab is led by <a href="https://researchmap.jp/read0132329" target="_blank" rel="noopener noreferrer">Shin-ya Matsushita</a>, <a href="https://www.mse.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">Department of Management Science and Engineering</a>, Faculty of Systems Science and Technology, <a href="https://www.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">Akita Prefectural University</a>. We work with researchers in Akita and abroad.</p>
+      </div>
     </section>
 
-    <!-- 試行版（2026-12-10）：メンバー表. 学生は苗字だけ（先生の指示）. 卒業生の研究テーマは卒業論文・要旨・修士論文題目届の題（2026-12-10） -->
+    <!-- メンバー表. 学生は苗字だけ（先生の指示）. 卒業生の研究テーマは卒業論文・要旨・修士論文題目届の題（2026-12-10）. 名前と研究の題は英語のときも日本語のまま -->
     <section id="members" class="card">
-      <h2><button type="button" class="member-toggle members-main" aria-expanded="false" aria-controls="members-body">Members / メンバー<span class="chev" aria-hidden="true">▼</span></button></h2>
+      <h2><button type="button" class="member-toggle members-main" aria-expanded="false" aria-controls="members-body"><span data-l="ja">メンバー</span><span data-l="en" lang="en">Members</span><span class="chev" aria-hidden="true">▼</span></button></h2>
       <div class="member-panel" id="members-body">
         <div>
-      <p>それぞれの欄を押すと、メンバーが表示されます。<span class="sub muted" lang="en">Click a group to show its members.</span></p>
+      <p><span data-l="ja">それぞれの欄を押すと、メンバーが表示されます。</span><span data-l="en" lang="en">Click a group to show its members.</span></p>
       <div class="member-group">
         <button type="button" class="member-toggle" aria-expanded="false" aria-controls="members-faculty">
-          教員 <span lang="en">/ Faculty</span><span class="count">1名</span><span class="chev" aria-hidden="true">▼</span>
+          <span data-l="ja">教員</span><span data-l="en" lang="en">Faculty</span><span class="count"><span data-l="ja">1名</span><span data-l="en">1</span></span><span class="chev" aria-hidden="true">▼</span>
         </button>
         <div class="member-panel" id="members-faculty">
           <div>
             <ul class="member-list">
-              <li class="member"><span class="member-name">松下 慎也 <span lang="en">(Shin-ya Matsushita)</span></span></li>
+              <li class="member"><span class="member-name"><span data-l="ja">松下 慎也</span><span data-l="en" lang="en">Shin-ya Matsushita</span></span></li>
             </ul>
           </div>
         </div>
       </div>
       <div class="member-group">
         <button type="button" class="member-toggle" aria-expanded="false" aria-controls="members-b4">
-          4年生 <span lang="en">/ Undergraduate (4th year)</span><span class="count">2名</span><span class="chev" aria-hidden="true">▼</span>
+          <span data-l="ja">4年生</span><span data-l="en" lang="en">Undergraduate (4th year)</span><span class="count"><span data-l="ja">2名</span><span data-l="en">2</span></span><span class="chev" aria-hidden="true">▼</span>
         </button>
         <div class="member-panel" id="members-b4">
           <div>
@@ -1026,36 +1089,36 @@
       </div>
       <div class="member-group">
         <button type="button" class="member-toggle" aria-expanded="false" aria-controls="members-b3">
-          3年生 <span lang="en">/ Undergraduate (3rd year)</span><span class="count">4名</span><span class="chev" aria-hidden="true">▼</span>
+          <span data-l="ja">3年生</span><span data-l="en" lang="en">Undergraduate (3rd year)</span><span class="count"><span data-l="ja">4名</span><span data-l="en">4</span></span><span class="chev" aria-hidden="true">▼</span>
         </button>
         <div class="member-panel" id="members-b3">
           <div>
-            <p class="member-note">卒業研究のテーマを決める前の、今学んでいる分野です。<span lang="en">Current areas of study.</span></p>
+            <p class="member-note"><span data-l="ja">卒業研究のテーマを決める前の、今学んでいる分野です。</span><span data-l="en" lang="en">Current areas of study (before choosing a thesis topic).</span></p>
             <ul class="member-list member-list-wide">
-              <li class="member"><span class="member-name">印牧</span><span class="member-role">金融工学</span></li>
-              <li class="member"><span class="member-name">川村</span><span class="member-role">金融工学</span></li>
-              <li class="member"><span class="member-name">佐々木</span><span class="member-role">自動車産業・競艇のデータに関する文献</span></li>
-              <li class="member"><span class="member-name">村上</span><span class="member-role">データサイエンスと機械学習</span></li>
+              <li class="member"><span class="member-name">印牧</span><span class="member-role"><span data-l="ja">金融工学</span><span data-l="en" lang="en">Financial engineering</span></span></li>
+              <li class="member"><span class="member-name">川村</span><span class="member-role"><span data-l="ja">金融工学</span><span data-l="en" lang="en">Financial engineering</span></span></li>
+              <li class="member"><span class="member-name">佐々木</span><span class="member-role"><span data-l="ja">自動車産業・競艇のデータに関する文献</span><span data-l="en" lang="en">Literature on the automotive industry and boat-racing data</span></span></li>
+              <li class="member"><span class="member-name">村上</span><span class="member-role"><span data-l="ja">データサイエンスと機械学習</span><span data-l="en" lang="en">Data science and machine learning</span></span></li>
             </ul>
           </div>
         </div>
       </div>
       <div class="member-group">
         <button type="button" class="member-toggle" aria-expanded="false" aria-controls="members-alumni">
-          卒業生 <span lang="en">/ Alumni</span><span class="count">7名</span><span class="chev" aria-hidden="true">▼</span>
+          <span data-l="ja">卒業生</span><span data-l="en" lang="en">Alumni</span><span class="count"><span data-l="ja">7名</span><span data-l="en">7</span></span><span class="chev" aria-hidden="true">▼</span>
         </button>
         <div class="member-panel" id="members-alumni">
           <div>
-            <p class="member-note">2023年度に経営システム工学科へ異動してからの卒業生です。<span lang="en">Since FY2023 (Dept. of Management Science and Engineering).</span></p>
+            <p class="member-note"><span data-l="ja">2023年度に経営システム工学科へ異動してからの卒業生です。</span><span data-l="en" lang="en">Since FY2023 (Dept. of Management Science and Engineering). Thesis titles are in Japanese.</span></p>
             <!-- 卒業年度ごと（新しい年度を上に）. 年度を足すときは h4 と ul を1組写す -->
-            <h4 class="member-year">2025年度（令和7年度） <span lang="en">/ Class of 2026</span></h4>
+            <h4 class="member-year"><span data-l="ja">2025年度（令和7年度）</span><span data-l="en" lang="en">Class of 2026</span></h4>
             <ul class="member-list member-list-wide">
               <li class="member"><span class="member-name">菅原</span><span class="member-role">画像処理に対する辞書学習の応用について</span></li>
               <li class="member"><span class="member-name">堀内</span><span class="member-role">ノルムの近接作用素に関する研究</span></li>
             </ul>
-            <h4 class="member-year">2024年度（令和6年度） <span lang="en">/ Class of 2025</span></h4>
+            <h4 class="member-year"><span data-l="ja">2024年度（令和6年度）</span><span data-l="en" lang="en">Class of 2025</span></h4>
             <ul class="member-list member-list-wide">
-              <li class="member"><span class="member-name">佐々木 <span class="muted">（修士・知能メカトロニクスコース）</span></span><span class="member-role">HMLassoの部分問題と関連する最適化手法について</span></li>
+              <li class="member"><span class="member-name">佐々木 <span class="muted"><span data-l="ja">（修士・知能メカトロニクスコース）</span><span data-l="en" lang="en">(Master's, Intelligent Mechatronics Course)</span></span></span><span class="member-role">HMLassoの部分問題と関連する最適化手法について</span></li>
               <li class="member"><span class="member-name">岩下</span><span class="member-role">解パスによるデータの可視化と要因推定に関する研究</span></li>
               <li class="member"><span class="member-name">剱物</span><span class="member-role">ロバスト主成分分析に対する主-双対分割法に関する研究</span></li>
               <li class="member"><span class="member-name">藤村</span><span class="member-role">近接勾配法を用いたノイズ除去について</span></li>
@@ -1069,98 +1132,106 @@
     </section>
 
     <section id="optimization" class="card">
-      <h2>What is Optimization? / 最適化ってなに？</h2>
-      <p>たくさんの選び方の中から「いちばんよいもの」を数学で探すのが最適化です。身近なところでも使われています。</p>
+      <h2><span data-l="ja">最適化ってなに？</span><span data-l="en" lang="en">What is Optimization?</span></h2>
+      <p><span data-l="ja">たくさんの選び方の中から「いちばんよいもの」を数学で探すのが最適化です。身近なところでも使われています。</span><span data-l="en" lang="en">Optimization uses mathematics to find the best choice among many possibilities. It is used in everyday life.</span></p>
       <div class="idea-cards">
         <div class="idea">
           <div class="idea-icon" aria-hidden="true">📈</div>
-          <div class="idea-title">投資の組み合わせを決める</div>
-          <div class="idea-text">手持ちのお金で、どの株をいくらずつ買うかを決めます。ねらう利益を保ちつつ、リスクがいちばん小さい買い方を探します（ポートフォリオ選択）。</div>
+          <div class="idea-title"><span data-l="ja">投資の組み合わせを決める</span><span data-l="en" lang="en">Choosing an investment mix</span></div>
+          <div class="idea-text"><span data-l="ja">手持ちのお金で、どの株をいくらずつ買うかを決めます。ねらう利益を保ちつつ、リスクがいちばん小さい買い方を探します（ポートフォリオ選択）。</span><span data-l="en" lang="en">Decide how much of each stock to buy: keep the target return and find the way to buy with the smallest risk (portfolio selection).</span></div>
         </div>
         <div class="idea">
           <div class="idea-icon" aria-hidden="true">📷</div>
-          <div class="idea-title">写真をきれいにする</div>
-          <div class="idea-text">写真のざらざら（ノイズ）を、「元の写真らしさ」と「なめらかさ」のちょうどよい所を探して取りのぞきます。</div>
+          <div class="idea-title"><span data-l="ja">写真をきれいにする</span><span data-l="en" lang="en">Cleaning up photos</span></div>
+          <div class="idea-text"><span data-l="ja">写真のざらざら（ノイズ）を、「元の写真らしさ」と「なめらかさ」のちょうどよい所を探して取りのぞきます。</span><span data-l="en" lang="en">Remove the grain (noise) by finding the best balance between staying close to the photo and being smooth.</span></div>
         </div>
         <div class="idea">
           <div class="idea-icon" aria-hidden="true">🚃</div>
-          <div class="idea-title">省エネで走る</div>
-          <div class="idea-text">目的地に着くまでに、どこで力を入れ、どこで休むかを決めて、使うエネルギーを減らします。</div>
+          <div class="idea-title"><span data-l="ja">省エネで走る</span><span data-l="en" lang="en">Saving energy on the move</span></div>
+          <div class="idea-text"><span data-l="ja">目的地に着くまでに、どこで力を入れ、どこで休むかを決めて、使うエネルギーを減らします。</span><span data-l="en" lang="en">Decide where to accelerate and where to coast on the way, and use less energy.</span></div>
         </div>
       </div>
 
-      <h3>やってみよう：坂を下りて谷底を探す</h3>
-      <p>図は山と谷の地図（等高線）です。好きな所をクリック（タップ）すると、点が急な下り坂の向きに一歩ずつ進み、谷底（★）を探します。最適化の基本の方法<strong>「勾配法」</strong>です。</p>
+      <h3><span data-l="ja">やってみよう：坂を下りて谷底を探す</span><span data-l="en" lang="en">Try it: walk downhill to the bottom of the valley</span></h3>
+      <p><span data-l="ja">図は山と谷の地図（等高線）です。好きな所をクリック（タップ）すると、点が急な下り坂の向きに一歩ずつ進み、谷底（★）を探します。最適化の基本の方法<strong>「勾配法」</strong>です。</span><span data-l="en" lang="en">The figure is a contour map of hills and a valley. Click (tap) anywhere: the point steps in the steepest downhill direction and looks for the bottom (★). This is <strong>gradient descent</strong>, a basic method of optimization.</span></p>
       <div class="gd-demo">
-        <canvas id="gd-canvas" aria-label="勾配法のデモ：等高線の図をクリックすると点が谷底へ進みます"></canvas>
+        <canvas id="gd-canvas" aria-label="勾配法のデモ：等高線の図をクリックすると点が谷底へ進みます / Gradient descent demo"></canvas>
         <div class="gd-controls">
-          <label for="gd-step">歩幅（ステップ幅）：<span id="gd-step-value">0.15</span></label>
+          <label for="gd-step"><span data-l="ja">歩幅（ステップ幅）：</span><span data-l="en" lang="en">Step size: </span><span id="gd-step-value">0.15</span></label>
           <input type="range" id="gd-step" min="0.02" max="0.36" step="0.01" value="0.15">
           <div class="gd-status" id="gd-status">（ここに進み具合が出ます）</div>
         </div>
-        <p class="gd-hint">歩幅を大きくしすぎると、どうなるでしょう？ ためしてみてください。<span class="sub" lang="en">Click the map: the point walks downhill (gradient descent). Try a large step size, too.</span></p>
+        <p class="gd-hint"><span data-l="ja">歩幅を大きくしすぎると、どうなるでしょう？ ためしてみてください。</span><span data-l="en" lang="en">What happens if the step is too large? Try it.</span></p>
       </div>
     </section>
 
     <section id="research" class="card">
-      <h2>Research / 研究</h2>
+      <h2><span data-l="ja">研究</span><span data-l="en" lang="en">Research</span></h2>
 
-      <h3>Research themes</h3>
+      <h3><span data-l="ja">研究テーマ</span><span data-l="en" lang="en">Research themes</span></h3>
       <ul>
-        <li>Convex and Nonconvex Optimization Algorithms for Learning, Estimation, and Sparse Control<span class="sub">学習・推定・スパース制御のための凸／非凸最適化アルゴリズム</span></li>
-        <li>Fixed Point Theory, Monotone Operators, and Variational Inequalities<span class="sub">不動点理論・単調作用素・変分不等式</span></li>
-        <li>AI-Assisted Proof<span class="sub">AIを活用した証明</span></li>
+        <li><span data-l="ja">学習・推定・スパース制御のための凸／非凸最適化アルゴリズム</span><span data-l="en" lang="en">Convex and Nonconvex Optimization Algorithms for Learning, Estimation, and Sparse Control</span></li>
+        <li><span data-l="ja">不動点理論・単調作用素・変分不等式</span><span data-l="en" lang="en">Fixed Point Theory, Monotone Operators, and Variational Inequalities</span></li>
+        <li><span data-l="ja">AIを活用した証明</span><span data-l="en" lang="en">AI-Assisted Proof</span></li>
       </ul>
-      <p>目指すのは、<strong>「安定で高速なアルゴリズム」</strong>の設計です。</p>
+      <p><span data-l="ja">目指すのは、<strong>「安定で高速なアルゴリズム」</strong>の設計です。</span><span data-l="en" lang="en">Our goal is to design <strong>stable and fast algorithms</strong>.</span></p>
 
-      <h3>Selected publications</h3>
+      <h3><span data-l="ja">主な論文</span><span data-l="en" lang="en">Selected publications</span></h3>
       <ul>
-        <li>
+        <li lang="en">
           S. Matsushita, "<a href="https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/on-the-convergence-rate-of-the-krasnoselskiimann-iteration/4A3458CE7DE26ED2D70666FDD52B92A7" target="_blank" rel="noopener noreferrer">On the convergence rate of the <span class="nowrap">Krasnosel'skiĭ–Mann</span> iteration</a>",
           <em>Bull. Aust. Math. Soc.</em> 96 (2017), 162–170.<br>
-          Selected for the 2023 Mahony-Neumann-Room Prize
+          <span data-l="ja" lang="ja">オーストラリア数学会の 2023年 Mahony-Neumann-Room 賞の<a href="https://x.com/cambUP_maths/status/1699407245878886889/photo/1" target="_blank" rel="noopener noreferrer">最終候補</a>に選ばれました。</span>
+          <span data-l="en">Selected for the 2023 Mahony-Neumann-Room Prize
           <a href="https://x.com/cambUP_maths/status/1699407245878886889/photo/1" target="_blank" rel="noopener noreferrer">shortlist</a>
-          (Australian Mathematical Society).
+          (Australian Mathematical Society).</span>
         </li>
       </ul>
       <p>
-        A full list is available on
+        <span data-l="ja">業績の一覧は</span><span data-l="en" lang="en">A full list is available on</span>
         <a href="https://researchmap.jp/read0132329" target="_blank" rel="noopener noreferrer">researchmap</a>,
         <a href="https://scholar.google.com/citations?user=E6WMyXwAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-        and
-        <a href="https://nrid.nii.ac.jp/ja/nrid/1000020435449/" target="_blank" rel="noopener noreferrer">KAKEN</a>.
+        <span data-l="ja">、</span><span data-l="en" lang="en">and</span>
+        <a href="https://nrid.nii.ac.jp/ja/nrid/1000020435449/" target="_blank" rel="noopener noreferrer">KAKEN</a><span data-l="ja">にあります。</span><span data-l="en">.</span>
       </p>
     </section>
 
     <section id="teaching" class="card">
-      <h2>Teaching / 教育</h2>
+      <h2><span data-l="ja">教育</span><span data-l="en" lang="en">Teaching</span></h2>
 
       <div class="member-group">
         <button type="button" class="member-toggle" aria-expanded="false" aria-controls="course-list">
-          Current courses <span lang="ja">/ 担当科目</span><span class="count">10科目</span><span class="chev" aria-hidden="true">▼</span>
+          <span data-l="ja">担当科目</span><span data-l="en" lang="en">Current courses</span><span class="count"><span data-l="ja">10科目</span><span data-l="en">10</span></span><span class="chev" aria-hidden="true">▼</span>
         </button>
         <div class="member-panel" id="course-list">
           <div>
             <ul class="exchange-list">
-              <li>Advanced Mathematical Optimization (Graduate)<span class="sub">数理最適化特論（大学院）</span></li>
-              <li>Optimization Methods II (Undergraduate)<span class="sub">最適化手法II（学部）</span></li>
-              <li>Mathematical Statistics II (Undergraduate)<span class="sub">数理統計II（学部）</span></li>
-              <li>Database (Undergraduate)<span class="sub">データベース（学部）</span></li>
-              <li>Linear Algebra I (Undergraduate)<span class="sub">線形代数I（学部）</span></li>
-              <li>Capstone Project (Undergraduate)<span class="sub">キャップストーンプロジェクト（学部）</span></li>
-              <li>Seminar I (Undergraduate)<span class="sub">セミナーI（学部）</span></li>
-              <li>Exercises in Systems Science (Undergraduate)<span class="sub">システム科学演習（学部）</span></li>
-              <li>Seminar II (Undergraduate)<span class="sub">セミナーII（学部）</span></li>
-              <li>Bachelor Thesis (Undergraduate)<span class="sub">卒業研究（学部）</span></li>
+              <li><span data-l="ja">数理最適化特論（大学院）</span><span data-l="en" lang="en">Advanced Mathematical Optimization (Graduate)</span></li>
+              <li><span data-l="ja">最適化手法II（学部）</span><span data-l="en" lang="en">Optimization Methods II (Undergraduate)</span></li>
+              <li><span data-l="ja">数理統計II（学部）</span><span data-l="en" lang="en">Mathematical Statistics II (Undergraduate)</span></li>
+              <li><span data-l="ja">データベース（学部）</span><span data-l="en" lang="en">Database (Undergraduate)</span></li>
+              <li><span data-l="ja">線形代数I（学部）</span><span data-l="en" lang="en">Linear Algebra I (Undergraduate)</span></li>
+              <li><span data-l="ja">キャップストーンプロジェクト（学部）</span><span data-l="en" lang="en">Capstone Project (Undergraduate)</span></li>
+              <li><span data-l="ja">セミナーI（学部）</span><span data-l="en" lang="en">Seminar I (Undergraduate)</span></li>
+              <li><span data-l="ja">システム科学演習（学部）</span><span data-l="en" lang="en">Exercises in Systems Science (Undergraduate)</span></li>
+              <li><span data-l="ja">セミナーII（学部）</span><span data-l="en" lang="en">Seminar II (Undergraduate)</span></li>
+              <li><span data-l="ja">卒業研究（学部）</span><span data-l="en" lang="en">Bachelor Thesis (Undergraduate)</span></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <h3>Teaching philosophy</h3>
-      <p>教育方針は<strong>「理論と実装の両立」</strong>です。数理モデルで考え、アルゴリズムを作り、データで動かすまでを指導します。</p>
-      <p>地方大学からでも、世界水準の研究や国際共同研究に触れる機会を学生につくりたいと考えています。</p>
-      <p>生成AIの出力は鵜呑みにせず、正しさを自分で確かめる習慣を大切にしています。</p>
+      <h3><span data-l="ja">教育方針</span><span data-l="en" lang="en">Teaching philosophy</span></h3>
+      <div data-l="ja">
+        <p>教育方針は<strong>「理論と実装の両立」</strong>です。数理モデルで考え、アルゴリズムを作り、データで動かすまでを指導します。</p>
+        <p>地方大学からでも、世界水準の研究や国際共同研究に触れる機会を学生につくりたいと考えています。</p>
+        <p>生成AIの出力は鵜呑みにせず、正しさを自分で確かめる習慣を大切にしています。</p>
+      </div>
+      <div data-l="en" lang="en">
+        <p>My teaching aims at <strong>both theory and implementation</strong>: students think with mathematical models, build algorithms, and run them on data.</p>
+        <p>Even at a regional university, I want students to have chances to meet world-class research and international collaboration.</p>
+        <p>We do not take the output of generative AI at face value; we value the habit of checking correctness ourselves.</p>
+      </div>
     </section>
 
   </div>
@@ -1169,114 +1240,124 @@
   <div class="side-column">
 
     <section id="engagement" class="card">
-      <h2>International / 国際連携</h2>
+      <h2><span data-l="ja">国際連携</span><span data-l="en" lang="en">International</span></h2>
 
-      <p>海外の理工系大学と共同研究や教員・学生の交流を進め、ダブルディグリーや共同での学生指導を目指しています。</p>
+      <p><span data-l="ja">海外の理工系大学と共同研究や教員・学生の交流を進め、ダブルディグリーや共同での学生指導を目指しています。</span><span data-l="en" lang="en">We promote joint research and faculty and student exchange with overseas universities of science and technology, aiming at double degree programs and joint supervision of students.</span></p>
       <div class="member-group">
         <button type="button" class="member-toggle" aria-expanded="false" aria-controls="exchange-list">
-          国際交流活動実績（新しい順）<span class="count">5件</span><span class="chev" aria-hidden="true">▼</span>
+          <span data-l="ja">国際交流活動実績（新しい順）</span><span data-l="en" lang="en">International exchange (newest first)</span><span class="count"><span data-l="ja">5件</span><span data-l="en">5</span></span><span class="chev" aria-hidden="true">▼</span>
         </button>
         <div class="member-panel" id="exchange-list">
           <div>
             <ul class="dated-list exchange-list">
               <li>
-                <span class="date">Jun. 2026</span>
-                <a href="https://www.akita-pu.ac.jp/oshirase/oshirase2026/9404" target="_blank" rel="noopener noreferrer">King Mongkut's University of Technology Thonburi and Rajamangala University of Technology Thanyaburi (Thailand) / モンクット王工科大学トンブリ校・ラジャマンガラ工科大学タンヤブリ校（タイ）</a>
-                (Akita Prefectural University International Exchange Program)
+                <span class="date"><span data-l="ja">2026年6月</span><span data-l="en" lang="en">Jun. 2026</span></span>
+                <span data-l="ja"><a href="https://www.akita-pu.ac.jp/oshirase/oshirase2026/9404" target="_blank" rel="noopener noreferrer">モンクット王工科大学トンブリ校・ラジャマンガラ工科大学タンヤブリ校（タイ）</a>（秋田県立大学 国際交流事業）</span>
+                <span data-l="en" lang="en"><a href="https://www.akita-pu.ac.jp/oshirase/oshirase2026/9404" target="_blank" rel="noopener noreferrer">King Mongkut's University of Technology Thonburi and Rajamangala University of Technology Thanyaburi (Thailand)</a> (Akita Prefectural University International Exchange Program)</span>
               </li>
               <li>
-                <span class="date">Apr. 2026</span>
-                <a href="https://www.facebook.com/photo/?fbid=1474135601168861&amp;set=a.460461449202953" target="_blank" rel="noopener noreferrer">Chairperson, Master's Thesis Defense for Mr. Jedasapong Pio-on</a>
-                (Khon Kaen University, Thailand)
+                <span class="date"><span data-l="ja">2026年4月</span><span data-l="en" lang="en">Apr. 2026</span></span>
+                <span data-l="ja"><a href="https://www.facebook.com/photo/?fbid=1474135601168861&amp;set=a.460461449202953" target="_blank" rel="noopener noreferrer">Jedasapong Pio-on さんの修士論文審査の審査委員長</a>（コンケン大学, タイ）</span>
+                <span data-l="en" lang="en"><a href="https://www.facebook.com/photo/?fbid=1474135601168861&amp;set=a.460461449202953" target="_blank" rel="noopener noreferrer">Chairperson, Master's Thesis Defense for Mr. Jedasapong Pio-on</a> (Khon Kaen University, Thailand)</span>
               </li>
               <li>
-                <span class="date">Sep.–Nov. 2025</span>
-                Academic Advisor for Mr. Jedasapong Pio-on (Khon Kaen University, Thailand), DPST Scholarship, Royal Thai Government
+                <span class="date"><span data-l="ja">2025年9月〜11月</span><span data-l="en" lang="en">Sep.–Nov. 2025</span></span>
+                <span data-l="ja">Jedasapong Pio-on さん（コンケン大学, タイ）のアカデミック・アドバイザー（タイ王国政府 DPST 奨学金）</span>
+                <span data-l="en" lang="en">Academic Advisor for Mr. Jedasapong Pio-on (Khon Kaen University, Thailand), DPST Scholarship, Royal Thai Government</span>
               </li>
               <li>
-                <span class="date">Jul. 2025</span>
-                <a href="https://www.akita-pu.ac.jp/oshirase/oshirase2025/8925" target="_blank" rel="noopener noreferrer">Lanzhou University and Northwest Minzu University (China) / 蘭州大学・西北民族大学（中国）</a>
-                (Akita Prefectural University International Exchange Program)
+                <span class="date"><span data-l="ja">2025年7月</span><span data-l="en" lang="en">Jul. 2025</span></span>
+                <span data-l="ja"><a href="https://www.akita-pu.ac.jp/oshirase/oshirase2025/8925" target="_blank" rel="noopener noreferrer">蘭州大学・西北民族大学（中国）</a>（秋田県立大学 国際交流事業）</span>
+                <span data-l="en" lang="en"><a href="https://www.akita-pu.ac.jp/oshirase/oshirase2025/8925" target="_blank" rel="noopener noreferrer">Lanzhou University and Northwest Minzu University (China)</a> (Akita Prefectural University International Exchange Program)</span>
               </li>
               <li>
-                <span class="date">Dec. 2023</span>
-                <a href="https://ssp.jst.go.jp/report/2023/k_vol128.html" target="_blank" rel="noopener noreferrer">Khon Kaen University (Thailand) / コンケン大学（タイ）</a>
-                (JST Sakura Science Exchange Program)
+                <span class="date"><span data-l="ja">2023年12月</span><span data-l="en" lang="en">Dec. 2023</span></span>
+                <span data-l="ja"><a href="https://ssp.jst.go.jp/report/2023/k_vol128.html" target="_blank" rel="noopener noreferrer">コンケン大学（タイ）</a>（JST さくらサイエンスプログラム）</span>
+                <span data-l="en" lang="en"><a href="https://ssp.jst.go.jp/report/2023/k_vol128.html" target="_blank" rel="noopener noreferrer">Khon Kaen University (Thailand)</a> (JST Sakura Science Exchange Program)</span>
               </li>
             </ul>
           </div>
         </div>
       </div>
-      <p>
-        We welcome joint supervision of graduate students and double degree programs with overseas universities.
-      </p>
+      <p data-l="en" lang="en">We welcome joint supervision of graduate students and double degree programs with overseas universities.</p>
     </section>
 
     <section id="students" class="card highlight">
-      <h2>For Students / 研究室希望の方へ</h2>
+      <h2><span data-l="ja">研究室希望の方へ</span><span data-l="en" lang="en">For Students</span></h2>
       <blockquote class="message">
-        <p>最適化は、身のまわりの「いちばんよい選び方」を数学で探す学問です。今、数学が得意でなくても大丈夫です。<strong>「なぜ？」を一緒に楽しめる人</strong>を待っています。</p>
+        <p data-l="ja">最適化は、身のまわりの「いちばんよい選び方」を数学で探す学問です。今、数学が得意でなくても大丈夫です。<strong>「なぜ？」を一緒に楽しめる人</strong>を待っています。</p>
+        <p data-l="en" lang="en">Optimization is the study of finding the best choice around us with mathematics. You do not have to be good at math now. We look forward to meeting <strong>people who enjoy asking "why?" together</strong>.</p>
       </blockquote>
 
-      <p class="en-intro" lang="en">Students, including international students, are welcome. We value both theory and implementation.</p>
+      <p data-l="en" lang="en">Students, including international students, are welcome. We value both theory and implementation.</p>
 
-      <h3>研究室で取り組むこと</h3>
-      <p>Python でアルゴリズムを実装し、数値実験で確かめます。</p>
+      <h3><span data-l="ja">研究室で取り組むこと</span><span data-l="en" lang="en">What we do in the lab</span></h3>
+      <p><span data-l="ja">Python でアルゴリズムを実装し、数値実験で確かめます。</span><span data-l="en" lang="en">We implement algorithms in Python and test them with numerical experiments.</span></p>
       <ul>
-        <li>数式でモデル化し、最適化アルゴリズムを設計・実装する</li>
-        <li>データサイエンス・機械学習・制御に応用する</li>
+        <li><span data-l="ja">数式でモデル化し、最適化アルゴリズムを設計・実装する</span><span data-l="en" lang="en">Model problems with mathematics, and design and implement optimization algorithms</span></li>
+        <li><span data-l="ja">データサイエンス・機械学習・制御に応用する</span><span data-l="en" lang="en">Apply them to data science, machine learning and control</span></li>
       </ul>
 
-      <h3>歓迎する学生像</h3>
-      <p>次のような学生を歓迎します。</p>
+      <h3><span data-l="ja">歓迎する学生像</span><span data-l="en" lang="en">Students we welcome</span></h3>
+      <p><span data-l="ja">次のような学生を歓迎します。</span><span data-l="en" lang="en">We welcome students who:</span></p>
       <ul>
-        <li>数理科学（数理統計・最適化など）の理論と応用の両方に取り組みたい人</li>
-        <li>海外の研究者・学生と協力して研究したい人</li>
-        <li>生成AIに答えを任せず、考えを深める助けとして使い、<strong>自分で考え抜ける</strong>人</li>
-        <li>大学院進学・海外留学や研究開発職を考えている人</li>
+        <li><span data-l="ja">数理科学（数理統計・最適化など）の理論と応用の両方に取り組みたい人</span><span data-l="en" lang="en">want to work on both the theory and applications of mathematical sciences (statistics, optimization, etc.)</span></li>
+        <li><span data-l="ja">海外の研究者・学生と協力して研究したい人</span><span data-l="en" lang="en">want to do research together with researchers and students abroad</span></li>
+        <li><span data-l="ja">生成AIに答えを任せず、考えを深める助けとして使い、<strong>自分で考え抜ける</strong>人</span><span data-l="en" lang="en">use generative AI to deepen their thinking rather than to get answers, and <strong>think things through by themselves</strong></span></li>
+        <li><span data-l="ja">大学院進学・海外留学や研究開発職を考えている人</span><span data-l="en" lang="en">are considering graduate school, study abroad, or R&amp;D careers</span></li>
       </ul>
 
-      <h3>これまでの研究テーマ例</h3>
+      <h3><span data-l="ja">これまでの研究テーマ例</span><span data-l="en" lang="en">Examples of past research topics</span></h3>
       <ul>
-        <li>実データを用いた最適化モデルの構築と検証</li>
-        <li><a href="https://www.mdpi.com/2075-1680/14/11/843" target="_blank" rel="noopener noreferrer">欠損の多い高次元データにおける回帰分析</a></li>
-        <li><a href="http://hdl.handle.net/2433/291391" target="_blank" rel="noopener noreferrer">スパース最適制御による省エネ運転計画</a></li>
-        <li>不動点反復法の収束加速と機械学習アルゴリズムへの応用</li>
+        <li><span data-l="ja">実データを用いた最適化モデルの構築と検証</span><span data-l="en" lang="en">Building and testing optimization models with real data</span></li>
+        <li><a href="https://www.mdpi.com/2075-1680/14/11/843" target="_blank" rel="noopener noreferrer"><span data-l="ja">欠損の多い高次元データにおける回帰分析</span><span data-l="en" lang="en">Regression analysis for high-dimensional data with many missing values</span></a></li>
+        <li><a href="http://hdl.handle.net/2433/291391" target="_blank" rel="noopener noreferrer"><span data-l="ja">スパース最適制御による省エネ運転計画</span><span data-l="en" lang="en">Energy-saving operation planning by sparse optimal control</span></a></li>
+        <li><span data-l="ja">不動点反復法の収束加速と機械学習アルゴリズムへの応用</span><span data-l="en" lang="en">Accelerating fixed point iterations and applications to machine learning algorithms</span></li>
       </ul>
     </section>
 
     <section id="contact" class="card">
-      <h2>Contact</h2>
+      <h2><span data-l="ja">連絡先</span><span data-l="en" lang="en">Contact</span></h2>
       <!-- メールのリンクは押したときに JavaScript が正しい宛先を組み立てる（迷惑メール対策. ページの中にはアドレスをそのまま書かない） -->
       <p class="contact-item">
-        <span class="contact-label">Email:</span>
+        <span class="contact-label"><span data-l="ja">メール：</span><span data-l="en" lang="en">Email:</span></span>
         <a href="#contact" id="mail-link">matsushita[at]akita-pu.ac.jp</a>
-        <span class="muted">(replace [at] with @)</span>
+        <span class="muted"><span data-l="ja">（[at] を @ に置きかえてください）</span><span data-l="en" lang="en">(replace [at] with @)</span></span>
       </p>
-      <p class="contact-item">
+      <p class="contact-item" data-l="ja">
+        <span class="contact-label">所属：</span>
+        <a href="https://www.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">秋田県立大学</a>
+        システム科学技術学部
+        <a href="https://www.mse.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">経営システム工学科</a>
+      </p>
+      <p class="contact-item" data-l="en" lang="en">
         <span class="contact-label">Affiliation:</span>
         <a href="https://www.mse.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">Department of Management Science and Engineering</a>,<br>
         <a href="https://www.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">Akita Prefectural University</a>
       </p>
-      <p class="contact-item">
+      <p class="contact-item" data-l="ja">
+        <span class="contact-label">住所：</span>
+        <span class="nowrap">〒015-0055</span> 秋田県由利本荘市土谷字海老ノ口84-4
+      </p>
+      <p class="contact-item" data-l="en" lang="en">
         <span class="contact-label">Address:</span>
         84-4 Ebinokuchi, Tsuchiya, Yurihonjo, Akita <span class="nowrap">015-0055</span>, Japan
       </p>
-      <p class="muted">Prospective students and collaborators are welcome to contact me by email.</p>
+      <p class="muted"><span data-l="ja">研究室を希望する学生や、共同研究をお考えの方は、メールでご連絡ください。</span><span data-l="en" lang="en">Prospective students and collaborators are welcome to contact me by email.</span></p>
     </section>
 
   </div>
 </main>
 
-<button type="button" class="to-top" id="to-top" aria-label="ページの上へ戻る">↑</button>
+<button type="button" class="to-top" id="to-top" aria-label="ページの上へ戻る / Back to top">↑</button>
 <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
 <footer>
   <div>
     <span>&copy; Shin-ya Matsushita</span>
-    <span>This is a personal website and does not represent the official views of Akita Prefectural University.</span>
-    <span class="muted">アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a> を使っています（クッキーは使いません）。 / Page views are counted with GoatCounter (no cookies).</span>
-    <span class="muted">Last updated: <span id="last-updated">2026.12.10</span></span>
+    <span><span data-l="ja">このページは個人のページで、秋田県立大学の公式の見解を表すものではありません。</span><span data-l="en" lang="en">This is a personal website and does not represent the official views of Akita Prefectural University.</span></span>
+    <span class="muted"><span data-l="ja">アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a> を使っています（クッキーは使いません）。</span><span data-l="en" lang="en">Page views are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a> (no cookies).</span></span>
+    <span class="muted"><span data-l="ja">最終更新：</span><span data-l="en" lang="en">Last updated: </span><span id="last-updated">2026.12.10</span></span>
   </div>
 </footer>
 
@@ -1292,12 +1373,18 @@
     "&hourly=temperature_2m,weather_code" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=2";
 
+  // 今の言葉（"ja" か "en". head の中で決めたもの）と, 言葉に合わせて文を選ぶ関数
+  var LANG = (document.documentElement.className.indexOf("ui-en") >= 0) ? "en" : "ja";
+  function t(ja, en) { return LANG === "en" ? en : ja; }
+  var onLangChange = [];   // 言葉を変えたときに文を書き直す関数
+
   // 時間帯ごとの挨拶と表示
   var PERIODS = {
-    morning: { ja: "おはようございます", en: "Good morning",   label: "朝 / Morning" },
-    day:     { ja: "こんにちは",         en: "Good afternoon", label: "昼 / Daytime" },
-    evening: { ja: "おやすみなさい",     en: "Good night",     label: "晩 / Evening" }
+    morning: { ja: "おはようございます", en: "Good morning",   labelJa: "朝", labelEn: "Morning" },
+    day:     { ja: "こんにちは",         en: "Good afternoon", labelJa: "昼", labelEn: "Daytime" },
+    evening: { ja: "おやすみなさい",     en: "Good night",     labelJa: "晩", labelEn: "Evening" }
   };
+  var MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var SLOT_HOURS = { morning: 7, day: 12, evening: 19 };
 
   // 日本時間の今の年月日・時・分を取り出す（見ている人の端末の時刻帯によらない）
@@ -1341,11 +1428,12 @@
     nightNow = (g.ja === "おやすみなさい");
     nightHour = now.hour;
     showTomorrow();
-    document.getElementById("greeting-ja").textContent = g.ja;
-    document.getElementById("greeting-en").textContent = g.en;
-    document.getElementById("akita-time").textContent =
+    document.getElementById("greeting-ja").textContent = t(g.ja, g.en);
+    document.getElementById("akita-time").textContent = t(
       "秋田は今 " + now.month + "月" + now.day + "日(" + WEEKDAY_JA[now.weekday] + ") " +
-      now.hour + ":" + now.minute + "（" + PERIODS[p].label + ", JST）";
+        now.hour + ":" + now.minute + "（" + PERIODS[p].labelJa + ", JST）",
+      "Now in Akita: " + now.weekday + ", " + MONTH_EN[now.month - 1] + " " + now.day + ", " +
+        now.hour + ":" + now.minute + " (" + PERIODS[p].labelEn + ", JST)");
     ["morning", "day", "evening"].forEach(function (k) {
       document.getElementById("slot-" + k).classList.toggle("now", k === p);
     });
@@ -1371,11 +1459,12 @@
     var el = document.getElementById("wx-" + k);
     var w = (typeof code === "number") ? weatherOf(code) : null;
     el.innerHTML = w
-      ? '<span class="wx-icon" aria-hidden="true">' + w[0] + '</span><span class="wx-text">' + w[1] + " / " + w[2] + "</span>"
+      ? '<span class="wx-icon" aria-hidden="true">' + w[0] + '</span><span class="wx-text">' + t(w[1], w[2]) + "</span>"
       : "--";
   }
 
   var slotCodes = {};
+  var weatherFailed = false;
 
   // 「おやすみなさい」（21:00〜4:59）のときだけ, 由利本荘市の天気を一言.
   // 21〜23時は明日, 0〜4時は今日（夜が明けてから）の1日の予報（天気と最高・最低気温）
@@ -1387,10 +1476,12 @@
     var w = (nightNow && daily && typeof daily.weather_code[i] === "number") ? weatherOf(daily.weather_code[i]) : null;
     if (!w) { el.hidden = true; return; }
     var hi = daily.temperature_2m_max[i], lo = daily.temperature_2m_min[i];
-    var t = (typeof hi === "number" && typeof lo === "number")
-      ? "（最高 " + Math.round(hi) + "℃／最低 " + Math.round(lo) + "℃）" : "";
-    el.textContent = (i === 1 ? "明日" : "今日") + "の由利本荘は " + w[0] + " " + w[1] + t + "。 / " +
-      (i === 1 ? "Tomorrow" : "Today") + ": " + w[2];
+    var has = (typeof hi === "number" && typeof lo === "number");
+    el.textContent = t(
+      (i === 1 ? "明日" : "今日") + "の由利本荘は " + w[0] + " " + w[1] +
+        (has ? "（最高 " + Math.round(hi) + "℃／最低 " + Math.round(lo) + "℃）" : "") + "。",
+      (i === 1 ? "Tomorrow" : "Today") + " in Yurihonjo: " + w[0] + " " + w[2] +
+        (has ? " (high " + Math.round(hi) + "℃ / low " + Math.round(lo) + "℃)" : "") + ".");
     el.hidden = false;
   }
 
@@ -1505,9 +1596,10 @@
       })
       .catch(function () {
         daily = null;
+        weatherFailed = true;
         showTomorrow();
         document.getElementById("weather-now").textContent =
-          "気温を取得できませんでした / Temperature is not available right now.";
+          t("気温を取得できませんでした", "Temperature is not available right now.");
         ["morning", "day", "evening"].forEach(function (k) {
           document.getElementById("temp-" + k).textContent = "--";
           showWeather(k, null);
@@ -1588,6 +1680,34 @@
     });
   }
 
+  // 言葉の切り替え：ボタンを押すと, 選んだ言葉の文だけを出し, 次に来たときのために覚えておく
+  function applyLang(l, save) {
+    LANG = l;
+    document.documentElement.classList.remove("ui-ja", "ui-en");
+    document.documentElement.classList.add("ui-" + l);
+    document.documentElement.lang = l;
+    if (save) { try { localStorage.setItem("lab-lang", l); } catch (e) {} }
+    var bs = document.querySelectorAll("[data-set-lang]");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-set-lang") === l ? "true" : "false");
+    }
+    onLangChange.forEach(function (fn) { fn(); });
+  }
+  onLangChange.push(function () {
+    updatePeriod();
+    if (weatherFailed) {
+      document.getElementById("weather-now").textContent =
+        t("気温を取得できませんでした", "Temperature is not available right now.");
+    }
+    Object.keys(slotCodes).forEach(function (k) { showWeather(k, slotCodes[k]); });
+  });
+  var langButtons = document.querySelectorAll("[data-set-lang]");
+  for (var lb = 0; lb < langButtons.length; lb++) {
+    langButtons[lb].addEventListener("click", function () {
+      applyLang(this.getAttribute("data-set-lang"), true);
+    });
+  }
+
   // ページの上へ戻るボタン
   var toTop = document.getElementById("to-top");
   window.addEventListener("scroll", function () {
@@ -1605,6 +1725,10 @@
     var status = document.getElementById("gd-status");
     var XR = 4, YR = 2.5;                       // 表示する範囲 [-4, 4] × [-2.5, 2.5]
     var W = 0, H = 0, path = [], timer = null;
+    var lastStatus = ["（ここに進み具合が出ます）", "(Progress appears here.)"];
+    function setStatus(ja, en) { lastStatus = [ja, en]; status.textContent = t(ja, en); }
+    onLangChange.push(function () { status.textContent = t(lastStatus[0], lastStatus[1]); });
+    setStatus(lastStatus[0], lastStatus[1]);
 
     function f(x, y) { return x * x / 2 + 3 * y * y; }
     function toPx(x, y) { return [(x + XR) / (2 * XR) * W, (YR - y) / (2 * YR) * H]; }
@@ -1659,7 +1783,7 @@
       if (timer) clearInterval(timer);
       path = [[x, y]];
       var g = Number(stepInput.value), k = 0;
-      status.textContent = "スタート：高さ " + f(x, y).toFixed(2);
+      setStatus("スタート：高さ " + f(x, y).toFixed(2), "Start: height " + f(x, y).toFixed(2));
       draw();
       timer = setInterval(function () {
         var q = path[path.length - 1];
@@ -1669,15 +1793,18 @@
         var h = f(nx, ny);
         if (Math.abs(nx) > 3 * XR || Math.abs(ny) > 3 * YR) {
           clearInterval(timer);
-          status.textContent = "歩幅が大きすぎて、谷を飛びこえてしまいました（" + k + " 歩）。歩幅を小さくしてみましょう。";
+          setStatus("歩幅が大きすぎて、谷を飛びこえてしまいました（" + k + " 歩）。歩幅を小さくしてみましょう。",
+            "The step is too large: the point jumped over the valley (" + k + " steps). Try a smaller step.");
         } else if (h < 1e-4) {
           clearInterval(timer);
-          status.textContent = k + " 歩で谷底に着きました！（高さ " + h.toFixed(4) + "）";
+          setStatus(k + " 歩で谷底に着きました！（高さ " + h.toFixed(4) + "）",
+            "Reached the bottom in " + k + " steps! (height " + h.toFixed(4) + ")");
         } else if (k >= 80) {
           clearInterval(timer);
-          status.textContent = "80 歩進みました（高さ " + h.toFixed(4) + "）。歩幅を変えて比べてみましょう。";
+          setStatus("80 歩進みました（高さ " + h.toFixed(4) + "）。歩幅を変えて比べてみましょう。",
+            "80 steps done (height " + h.toFixed(4) + "). Try another step size and compare.");
         } else {
-          status.textContent = k + " 歩目：高さ " + h.toFixed(3);
+          setStatus(k + " 歩目：高さ " + h.toFixed(3), "Step " + k + ": height " + h.toFixed(3));
         }
       }, 140);
     }
@@ -1694,7 +1821,7 @@
     resize();
   })();
 
-  updatePeriod();
+  applyLang(LANG, false);
   updateWeather();
   setInterval(updatePeriod, 60 * 1000);        // 時刻と時間帯は1分ごと
   setInterval(updateWeather, 30 * 60 * 1000);  // 気温は30分ごと
