@@ -553,6 +553,80 @@
       font-weight: 600;
     }
 
+    /* ごま塩ノイズと差分のデモ */
+    .nd-demo {
+      margin-top: 8px;
+    }
+
+    .nd-stage {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      touch-action: none;
+      cursor: crosshair;
+      aspect-ratio: 16 / 10;
+    }
+
+    .nd-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .nd-label {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .nd-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .nd-controls button {
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid #fdba74;
+      background: #fff7ed;
+      color: #9a3412;
+      cursor: pointer;
+    }
+
+    .nd-controls button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .nd-controls button:focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 2px;
+    }
+
+    .nd-status {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      min-height: 1.7em;
+    }
+
+    .nd-status strong {
+      color: var(--accent-strong);
+    }
+
     .gd-hint {
       margin-top: 6px;
       font-size: 0.88rem;
@@ -1184,6 +1258,23 @@
           <div class="gd-status" id="gd-status">（ここに進み具合が出ます）</div>
         </div>
         <p class="gd-hint"><span data-l="ja">歩幅を大きくしすぎると、どうなるでしょう？ ためしてみてください。</span><span data-l="en" lang="en">What happens if the step is too large? Try it.</span></p>
+      </div>
+
+      <!-- やってみよう：ごま塩ノイズと差分（試作 2026-12-10 を入れた. 絵は自作の景色で, 外の写真は使わない） -->
+      <h3><span data-l="ja">やってみよう：写真にノイズを乗せて、差分を見る</span><span data-l="en" lang="en">Try it: add noise to a photo and look at the differences</span></h3>
+      <p><span data-l="ja">写真の上をなぞる（マウスを動かす・指でなぞる）と、白と黒の点（ごま塩ノイズ）が乗ります。「元との差分」を押すと元の写真とちがう所が、「となりとの差」を押すととなりの画素と色がちがう所が、白く光ります。</span><span data-l="en" lang="en">Move the mouse over the photo (or drag with your finger) to add black and white dots (salt-and-pepper noise). "Difference" lights up where the photo differs from the original; "Neighbor difference" lights up where a pixel differs from its neighbors.</span></p>
+      <div class="nd-demo">
+        <div class="nd-stage" id="nd-stage">
+          <canvas id="nd-canvas" width="480" height="300" aria-label="写真の上をなぞるとノイズが乗る絵 / Picture: move over it to add noise"></canvas>
+          <span class="nd-label" id="nd-label">写真</span>
+        </div>
+        <div class="nd-controls">
+          <button type="button" class="nd-view primary" data-view="photo" aria-pressed="true"><span data-l="ja">写真</span><span data-l="en" lang="en">Photo</span></button>
+          <button type="button" class="nd-view" data-view="diff" aria-pressed="false"><span data-l="ja">元との差分</span><span data-l="en" lang="en">Difference</span></button>
+          <button type="button" class="nd-view" data-view="nbr" aria-pressed="false"><span data-l="ja">となりとの差</span><span data-l="en" lang="en">Neighbor difference</span></button>
+          <button type="button" id="nd-reset"><span data-l="ja">元の写真にもどす</span><span data-l="en" lang="en">Reset</span></button>
+        </div>
+        <div class="nd-status" id="nd-status"></div>
       </div>
     </section>
 
@@ -1855,6 +1946,191 @@
     });
     window.addEventListener("resize", resize);
     resize();
+  })();
+
+  // ごま塩ノイズと差分のデモ：写真の上をなぞるとノイズが乗り, ボタンで「元との差分」「となりとの差」を見る
+  (function () {
+    var cv = document.getElementById("nd-canvas");
+    if (!cv) return;
+    var W = 480, H = 300;
+    var ctx = cv.getContext("2d");
+    var stage = document.getElementById("nd-stage");
+    var label = document.getElementById("nd-label");
+    var statusEl = document.getElementById("nd-status");
+
+    // 元の「写真」：プログラムで描いた景色（空・太陽・雲・雪の山・海・田んぼ・家と木）
+    function drawScene(c) {
+      var g = c.createLinearGradient(0, 0, 0, H * 0.6);
+      g.addColorStop(0, "#7cc4f0");
+      g.addColorStop(1, "#fde2c4");
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      c.fillStyle = "#fff3b0";
+      c.beginPath(); c.arc(380, 70, 26, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "rgba(255,255,255,0.85)";
+      [[90, 60, 22], [115, 52, 26], [140, 62, 20], [250, 40, 16], [270, 36, 20]].forEach(function (q) {
+        c.beginPath(); c.arc(q[0], q[1], q[2], 0, Math.PI * 2); c.fill();
+      });
+      c.fillStyle = "#5b7aa0";
+      c.beginPath(); c.moveTo(40, 190); c.lineTo(210, 70); c.lineTo(300, 120); c.lineTo(360, 100); c.lineTo(470, 190); c.closePath(); c.fill();
+      c.fillStyle = "#f8fafc";
+      c.beginPath(); c.moveTo(178, 93); c.lineTo(210, 70); c.lineTo(245, 94); c.lineTo(228, 100); c.lineTo(212, 92); c.lineTo(196, 101); c.closePath(); c.fill();
+      c.fillStyle = "#2f7fb5";
+      c.fillRect(0, 185, W, 30);
+      c.fillStyle = "#8cc46a";
+      c.fillRect(0, 212, W, H - 212);
+      c.strokeStyle = "#6fa850"; c.lineWidth = 2;
+      for (var y = 228; y < H; y += 16) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      c.fillStyle = "#e9d5b4";
+      c.fillRect(70, 222, 56, 38);
+      c.fillStyle = "#b45309";
+      c.beginPath(); c.moveTo(62, 224); c.lineTo(98, 198); c.lineTo(134, 224); c.closePath(); c.fill();
+      c.fillStyle = "#7c5a3a"; c.fillRect(90, 238, 14, 22);
+      c.fillStyle = "#7c4a1e"; c.fillRect(392, 226, 10, 34);
+      c.fillStyle = "#3f8f3f";
+      c.beginPath(); c.arc(397, 214, 24, 0, Math.PI * 2); c.fill();
+    }
+
+    drawScene(ctx);
+    var original = ctx.getImageData(0, 0, W, H);   // 元の写真（変えない）
+    var noisy = ctx.getImageData(0, 0, W, H);      // ノイズを乗せていく写真
+    var changed = new Uint8Array(W * H);           // 元とちがう画素なら 1
+    var nChanged = 0;
+    var view = "photo";                            // "photo"：写真, "diff"：元との差分, "nbr"：となりとの差
+
+    // となりとの差：右どなり・下どなりの画素との明るさの差の大きい方. T より大きければ「差がある」
+    var T = 8;
+    function nbrDiff(img) {
+      var a = img.data, d = new Float32Array(W * H);
+      function gray(k) { return (a[k * 4] + a[k * 4 + 1] + a[k * 4 + 2]) / 3; }
+      for (var y = 0; y < H; y++) {
+        for (var x = 0; x < W; x++) {
+          var k = y * W + x, v = 0;
+          if (x < W - 1) v = Math.abs(gray(k) - gray(k + 1));
+          if (y < H - 1) v = Math.max(v, Math.abs(gray(k) - gray(k + W)));
+          d[k] = v;
+        }
+      }
+      return d;
+    }
+    function share(d) {
+      var c = 0;
+      for (var i = 0; i < d.length; i++) if (d[i] > T) c++;
+      return 100 * c / d.length;
+    }
+    var origShare = share(nbrDiff(original));
+    var nowShare = origShare;
+
+    function paint(values) {                       // 0 は黒, 0 でない所は明るく
+      var out = ctx.createImageData(W, H), o = out.data;
+      for (var k = 0; k < values.length; k++) {
+        var v = values[k] > 0 ? Math.min(255, 80 + values[k] * 1.5) : 0;
+        o[k * 4] = v; o[k * 4 + 1] = v; o[k * 4 + 2] = v; o[k * 4 + 3] = 255;
+      }
+      ctx.putImageData(out, 0, 0);
+    }
+
+    function render() {
+      if (view === "photo") { ctx.putImageData(noisy, 0, 0); return; }
+      if (view === "nbr") {
+        var nd = nbrDiff(noisy);
+        nowShare = share(nd);
+        for (var k = 0; k < nd.length; k++) if (nd[k] <= T) nd[k] = 0;
+        paint(nd);
+        return;
+      }
+      // 元との差分 |ノイズの写真 − 元の写真|
+      var a = noisy.data, b = original.data, df = new Float32Array(W * H);
+      for (var i = 0; i < df.length; i++) {
+        var j = i * 4;
+        df[i] = (Math.abs(a[j] - b[j]) + Math.abs(a[j + 1] - b[j + 1]) + Math.abs(a[j + 2] - b[j + 2])) / 3;
+      }
+      paint(df);
+    }
+
+    function updateText() {
+      label.textContent = {
+        photo: t("写真", "Photo"),
+        diff: t("元との差分（元の写真とのちがい）", "Difference from the original"),
+        nbr: t("となりとの差（となりの画素とのちがい）", "Difference from neighboring pixels")
+      }[view];
+      var pct = (100 * nChanged / (W * H)).toFixed(1);
+      if (view === "nbr") {
+        statusEl.innerHTML = t(
+          "となりと色がちがう所：<strong>" + nowShare.toFixed(1) + "%</strong>（ノイズのない写真では " + origShare.toFixed(1) + "%）。" +
+            (nChanged === 0 ? "写真は、ほとんどの所でとなりと同じ色です ＝ となりとの差は <strong>スパース</strong>です。"
+                            : "ノイズを乗せた所では、となりとの差が増えます。"),
+          "Pixels that differ from a neighbor: <strong>" + nowShare.toFixed(1) + "%</strong> (" + origShare.toFixed(1) + "% without noise). " +
+            (nChanged === 0 ? "Most pixels have the same color as their neighbors: the neighbor differences are <strong>sparse</strong>."
+                            : "Noise increases the neighbor differences."));
+        return;
+      }
+      if (nChanged === 0) {
+        statusEl.textContent = t("まだノイズはありません。写真の上をなぞってみましょう。",
+                                 "No noise yet. Move over the photo.");
+        return;
+      }
+      statusEl.innerHTML = t(
+        "ノイズの点：<strong>" + nChanged.toLocaleString() + "</strong> 個（全体の " + pct + "%）。" +
+          (view === "diff" ? "差分はほとんどが黒（0）です。ちがいは少しの点だけ ＝ <strong>スパース</strong>です。"
+                           : "「元との差分」「となりとの差」を押してみましょう。"),
+        "Noise dots: <strong>" + nChanged.toLocaleString() + "</strong> (" + pct + "% of the photo). " +
+          (view === "diff" ? "The difference is almost all black (0): only a few dots differ, so it is <strong>sparse</strong>."
+                           : "Try \"Difference\" and \"Neighbor difference\"."));
+    }
+
+    // なぞった所のまわり（半径 R）に, ごま塩ノイズを乗せる
+    var R = 14, DENSITY = 0.18;
+    function sprinkle(cx, cy) {
+      var d = noisy.data;
+      for (var y = Math.max(0, Math.floor(cy - R)); y <= Math.min(H - 1, cy + R); y++) {
+        for (var x = Math.max(0, Math.floor(cx - R)); x <= Math.min(W - 1, cx + R); x++) {
+          if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > R * R) continue;
+          if (Math.random() > DENSITY) continue;
+          var v = Math.random() < 0.5 ? 0 : 255, k = y * W + x, i = k * 4;
+          d[i] = v; d[i + 1] = v; d[i + 2] = v;
+          if (!changed[k]) { changed[k] = 1; nChanged++; }
+        }
+      }
+    }
+
+    var drawing = false;
+    function onMove(e) {
+      if (e.pointerType !== "mouse" && !drawing) return;   // 指（ペン）は押している間だけ
+      var rect = cv.getBoundingClientRect();
+      sprinkle((e.clientX - rect.left) / rect.width * W, (e.clientY - rect.top) / rect.height * H);
+      render();
+      updateText();
+    }
+    stage.addEventListener("pointermove", onMove);
+    stage.addEventListener("pointerdown", function (e) { drawing = true; onMove(e); });
+    window.addEventListener("pointerup", function () { drawing = false; });
+    window.addEventListener("pointercancel", function () { drawing = false; });
+
+    var viewBtns = document.querySelectorAll(".nd-view");
+    for (var vb = 0; vb < viewBtns.length; vb++) {
+      viewBtns[vb].addEventListener("click", function () {
+        view = this.getAttribute("data-view");
+        for (var j = 0; j < viewBtns.length; j++) {
+          var on = viewBtns[j] === this;
+          viewBtns[j].setAttribute("aria-pressed", on ? "true" : "false");
+          viewBtns[j].classList.toggle("primary", on);
+        }
+        render();
+        updateText();
+      });
+    }
+
+    document.getElementById("nd-reset").addEventListener("click", function () {
+      noisy = ctx.createImageData(W, H);
+      noisy.data.set(original.data);
+      changed = new Uint8Array(W * H);
+      nChanged = 0;
+      render();
+      updateText();
+    });
+
+    onLangChange.push(updateText);
   })();
 
   applyLang(LANG, false);
