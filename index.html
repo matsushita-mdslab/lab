@@ -1267,21 +1267,21 @@
       </div>
 
       <!-- やってみよう：ごま塩ノイズと差分（2026-12-10. 絵はいらすとや：朝・昼は秋田犬, 晩はかまくら, ときどき なまはげ. 試作） -->
-      <h3><span data-l="ja">やってみよう：写真にノイズを乗せて、差分を見る</span><span data-l="en" lang="en">Try it: add noise to a photo and look at the differences</span></h3>
-      <p><span data-l="ja">写真の上をなぞる（マウスを動かす・指でなぞる）と、白と黒の点（ごま塩ノイズ）が乗ります。「元との差分」を押すと元の写真とちがう所が、「となりとの差」を押すととなりの画素と色がちがう所が、白く光ります。</span><span data-l="en" lang="en">Move the mouse over the photo (or drag with your finger) to add black and white dots (salt-and-pepper noise). "Difference" lights up where the photo differs from the original; "Neighbor difference" lights up where a pixel differs from its neighbors.</span></p>
+      <h3><span data-l="ja">やってみよう：画像にノイズを乗せて、差分を見る</span><span data-l="en" lang="en">Try it: add noise to an image and look at the differences</span></h3>
+      <p><span data-l="ja">画像の上をなぞる（マウスを動かす・指でなぞる）と、白と黒の点（ごま塩ノイズ）が乗ります。「元との差分」を押すと元の画像とちがう所が、「となりとの差」を押すととなりの画素と色がちがう所が、白く光ります。</span><span data-l="en" lang="en">Move the mouse over the image (or drag with your finger) to add black and white dots (salt-and-pepper noise). "Difference" lights up where the image differs from the original; "Neighbor difference" lights up where a pixel differs from its neighbors.</span></p>
       <div class="nd-demo">
         <div class="nd-stage" id="nd-stage">
-          <canvas id="nd-canvas" width="480" height="300" aria-label="写真の上をなぞるとノイズが乗る絵 / Picture: move over it to add noise"></canvas>
-          <span class="nd-label" id="nd-label">写真</span>
+          <canvas id="nd-canvas" width="480" height="300" aria-label="画像の上をなぞるとノイズが乗る絵 / Picture: move over it to add noise"></canvas>
+          <span class="nd-label" id="nd-label">画像</span>
         </div>
         <div class="nd-controls">
-          <button type="button" class="nd-view primary" data-view="photo" aria-pressed="true"><span data-l="ja">写真</span><span data-l="en" lang="en">Photo</span></button>
+          <button type="button" class="nd-view primary" data-view="photo" aria-pressed="true"><span data-l="ja">画像</span><span data-l="en" lang="en">Image</span></button>
           <button type="button" class="nd-view" data-view="diff" aria-pressed="false"><span data-l="ja">元との差分</span><span data-l="en" lang="en">Difference</span></button>
           <button type="button" class="nd-view" data-view="nbr" aria-pressed="false"><span data-l="ja">となりとの差</span><span data-l="en" lang="en">Neighbor difference</span></button>
-          <button type="button" id="nd-reset"><span data-l="ja">元の写真にもどす</span><span data-l="en" lang="en">Reset</span></button>
+          <button type="button" id="nd-reset"><span data-l="ja">元の画像にもどす</span><span data-l="en" lang="en">Reset</span></button>
         </div>
         <div class="nd-status" id="nd-status"></div>
-        <p class="nd-credit"><span data-l="ja">イラスト：いらすとや（朝・昼は秋田犬、晩はかまくら。ときどき、なまはげが来ます）</span><span data-l="en" lang="en">Illustrations: Irasutoya (an Akita dog in the morning and daytime, a snow hut in the evening; now and then a namahage drops by)</span></p>
+        <p class="nd-credit"><span data-l="ja">イラスト：いらすとや</span><span data-l="en" lang="en">Illustrations: Irasutoya</span></p>
       </div>
     </section>
 
@@ -1955,7 +1955,7 @@
     resize();
   })();
 
-  // ごま塩ノイズと差分のデモ：写真の上をなぞるとノイズが乗り, ボタンで「元との差分」「となりとの差」を見る
+  // ごま塩ノイズと差分のデモ：画像の上をなぞるとノイズが乗り, ボタンで「元との差分」「となりとの差」を見る
   (function () {
     var cv = document.getElementById("nd-canvas");
     if (!cv) return;
@@ -1965,7 +1965,7 @@
     var label = document.getElementById("nd-label");
     var statusEl = document.getElementById("nd-status");
 
-    // 元の「写真」：秋田らしい絵（いらすとや. 試作 2026-12-10）
+    // 元の「画像」：秋田らしい絵（いらすとや. 試作 2026-12-10）
     //   朝・昼は秋田犬, 晩（17:00〜4:59）はかまくら, ときどき（NAMAHAGE_P の割合で）なまはげが来る
     //   確認用：URL に ?scene=dog / kamakura / namahage を付けるとその絵. ?time=morning / day / evening も使える
     var IMG = {
@@ -2017,8 +2017,8 @@
     var pic = new Image();
     pic.onload = function () {
       drawScene(ctx, pic);
-      original = ctx.getImageData(0, 0, W, H);   // 元の写真（変えない）
-      noisy = ctx.getImageData(0, 0, W, H);      // ノイズを乗せていく写真
+      original = ctx.getImageData(0, 0, W, H);   // 元の画像（変えない）
+      noisy = ctx.getImageData(0, 0, W, H);      // ノイズを乗せていく画像
       changed = new Uint8Array(W * H);           // 元とちがう画素なら 1
       origShare = share(nbrDiff(original));
       nowShare = origShare;
@@ -2027,7 +2027,7 @@
       updateText();
     };
     pic.src = IMG[scene];
-    var view = "photo";                            // "photo"：写真, "diff"：元との差分, "nbr"：となりとの差
+    var view = "photo";                            // "photo"：画像, "diff"：元との差分, "nbr"：となりとの差
 
     // となりとの差：右どなり・下どなりの画素との明るさの差の大きい方. T より大きければ「差がある」
     var T = 8;
@@ -2069,7 +2069,7 @@
         paint(nd);
         return;
       }
-      // 元との差分 |ノイズの写真 − 元の写真|
+      // 元との差分 |ノイズの画像 − 元の画像|
       var a = noisy.data, b = original.data, df = new Float32Array(W * H);
       for (var i = 0; i < df.length; i++) {
         var j = i * 4;
@@ -2080,15 +2080,15 @@
 
     function updateText() {
       label.textContent = {
-        photo: t("写真：" + SCENE_NAME[scene][0], "Photo: " + SCENE_NAME[scene][1]),
-        diff: t("元との差分（元の写真とのちがい）", "Difference from the original"),
+        photo: t("画像：" + SCENE_NAME[scene][0], "Image: " + SCENE_NAME[scene][1]),
+        diff: t("元との差分（元の画像とのちがい）", "Difference from the original"),
         nbr: t("となりとの差（となりの画素とのちがい）", "Difference from neighboring pixels")
       }[view];
       var pct = (100 * nChanged / (W * H)).toFixed(1);
       if (view === "nbr") {
         statusEl.innerHTML = t(
-          "となりと色がちがう所：<strong>" + nowShare.toFixed(1) + "%</strong>（ノイズのない写真では " + origShare.toFixed(1) + "%）。" +
-            (nChanged === 0 ? "写真は、ほとんどの所でとなりと同じ色です ＝ となりとの差は <strong>スパース</strong>です。"
+          "となりと色がちがう所：<strong>" + nowShare.toFixed(1) + "%</strong>（ノイズのない画像では " + origShare.toFixed(1) + "%）。" +
+            (nChanged === 0 ? "画像は、ほとんどの所でとなりと同じ色です ＝ となりとの差は <strong>スパース</strong>です。"
                             : "ノイズを乗せた所では、となりとの差が増えます。"),
           "Pixels that differ from a neighbor: <strong>" + nowShare.toFixed(1) + "%</strong> (" + origShare.toFixed(1) + "% without noise). " +
             (nChanged === 0 ? "Most pixels have the same color as their neighbors: the neighbor differences are <strong>sparse</strong>."
@@ -2096,15 +2096,15 @@
         return;
       }
       if (nChanged === 0) {
-        statusEl.textContent = t("まだノイズはありません。写真の上をなぞってみましょう。",
-                                 "No noise yet. Move over the photo.");
+        statusEl.textContent = t("まだノイズはありません。画像の上をなぞってみましょう。",
+                                 "No noise yet. Move over the image.");
         return;
       }
       statusEl.innerHTML = t(
         "ノイズの点：<strong>" + nChanged.toLocaleString() + "</strong> 個（全体の " + pct + "%）。" +
           (view === "diff" ? "差分はほとんどが黒（0）です。ちがいは少しの点だけ ＝ <strong>スパース</strong>です。"
                            : "「元との差分」「となりとの差」を押してみましょう。"),
-        "Noise dots: <strong>" + nChanged.toLocaleString() + "</strong> (" + pct + "% of the photo). " +
+        "Noise dots: <strong>" + nChanged.toLocaleString() + "</strong> (" + pct + "% of the image). " +
           (view === "diff" ? "The difference is almost all black (0): only a few dots differ, so it is <strong>sparse</strong>."
                            : "Try \"Difference\" and \"Neighbor difference\"."));
     }
