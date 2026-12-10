@@ -155,6 +155,14 @@
       color: var(--text-sub);
     }
 
+    /* 「おやすみなさい」のときだけ出す, 明日の天気の一言 */
+    .greeting-tomorrow {
+      margin-top: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--header-sub);
+    }
+
     .today-meta {
       font-size: 0.8rem;
       color: var(--text-sub);
@@ -540,6 +548,147 @@
       font-size: 0.8rem;
     }
 
+    /* メンバー：グループの題を押すと, その下に名前がすべるように開く（別の窓・ページへは移らない） */
+    .member-group {
+      margin-bottom: 8px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .member-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .member-toggle:hover {
+      background: #fffbeb;
+    }
+
+    .member-toggle .count {
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #9a3412;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .member-toggle .chev {
+      margin-left: auto;
+      color: var(--accent-strong);
+      transition: transform 0.4s ease;
+    }
+
+    .member-toggle[aria-expanded="true"] .chev {
+      transform: rotate(180deg);
+    }
+
+    .member-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s ease;
+    }
+
+    .member-panel.open {
+      grid-template-rows: 1fr;
+    }
+
+    .member-panel > div {
+      overflow: hidden;
+    }
+
+    .card ul.member-list {
+      list-style: none;
+      margin: 0;
+      padding: 2px 14px 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 8px;
+    }
+
+    /* 卒業生は研究テーマも載せるので, 1枠を広くする */
+    .card ul.member-list-wide {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+
+    .card p.member-note {
+      margin: 2px 14px 0;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    /* 国際交流活動実績：メンバーと同じく, 押すと一覧が開く */
+    .card ul.exchange-list {
+      margin: 2px 14px 12px 32px;
+    }
+
+    .member-year {
+      margin: 6px 14px 4px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .card ul.member-list + .member-year {
+      margin-top: 2px;
+    }
+
+    .member {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-accent);
+      border: 1px solid var(--accent-soft);
+      line-height: 1.5;
+    }
+
+    .member-name {
+      display: block;
+      font-weight: 700;
+    }
+
+    .member-role {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    /* 欄の題「Members / メンバー」そのものを押すボタンにする（見た目は他の欄の題と同じ） */
+    .card h2 .members-main {
+      padding: 0;
+      font-size: inherit;
+      background: none;
+    }
+
+    .card h2 .members-main:hover {
+      background: none;
+      color: var(--accent-strong);
+    }
+
+    .card h2 .members-main .chev {
+      font-size: 0.8em;
+    }
+
+    #members-body > div > p:first-child {
+      margin-top: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .member-panel, .member-toggle .chev {
+        transition: none;
+      }
+    }
+
     /* ページの上へ戻るボタン */
     .to-top {
       position: fixed;
@@ -775,6 +924,7 @@
       <div class="greeting">
         <div class="greeting-ja" id="greeting-ja">ようこそ</div>
         <div class="greeting-en" id="greeting-en">Welcome</div>
+        <div class="greeting-tomorrow" id="greeting-tomorrow" hidden></div>
         <div class="today-meta" id="akita-time">秋田の時刻 / Time in Akita (JST)</div>
       </div>
       <div class="weather">
@@ -789,7 +939,7 @@
         <div class="weather-credit">
           今日の予報 / Today's forecast. Weather data by
           <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>
-          (CC BY 4.0)
+          (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>)
         </div>
       </div>
     </div>
@@ -802,6 +952,7 @@
   <div class="nav-inner">
     <a href="#news">News</a>
     <a href="#about">About / 略歴</a>
+    <a href="#members">Members / メンバー</a>
     <a href="#research">Research / 研究</a>
     <a href="#teaching">Teaching / 教育</a>
     <a href="#engagement">International / 国際連携</a>
@@ -840,6 +991,81 @@
       <p>最適化を中心とした応用数学をもとに、データサイエンス・情報システム・制御への応用を研究しています。</p>
       <p>主宰は<a href="https://www.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">秋田県立大学</a>システム科学技術学部<a href="https://www.mse.akita-pu.ac.jp/" target="_blank" rel="noopener noreferrer">経営システム工学科</a>の<a href="https://researchmap.jp/read0132329" target="_blank" rel="noopener noreferrer">松下 慎也</a>です。秋田や海外の研究者と連携して研究を進めています。</p>
       <p class="en-intro" lang="en">We develop optimization and fixed point methods and apply them to data science, information systems and control, in collaboration with partners in Akita and abroad.</p>
+    </section>
+
+    <!-- 試行版（2026-12-10）：メンバー表. 学生は苗字だけ（先生の指示）. 卒業生の研究テーマは卒業論文・要旨・修士論文題目届の題（2026-12-10） -->
+    <section id="members" class="card">
+      <h2><button type="button" class="member-toggle members-main" aria-expanded="false" aria-controls="members-body">Members / メンバー<span class="chev" aria-hidden="true">▼</span></button></h2>
+      <div class="member-panel" id="members-body">
+        <div>
+      <p>それぞれの欄を押すと、メンバーが表示されます。<span class="sub muted" lang="en">Click a group to show its members.</span></p>
+      <div class="member-group">
+        <button type="button" class="member-toggle" aria-expanded="false" aria-controls="members-faculty">
+          教員 <span lang="en">/ Faculty</span><span class="count">1名</span><span class="chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="member-panel" id="members-faculty">
+          <div>
+            <ul class="member-list">
+              <li class="member"><span class="member-name">松下 慎也 <span lang="en">(Shin-ya Matsushita)</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="member-group">
+        <button type="button" class="member-toggle" aria-expanded="false" aria-controls="members-b4">
+          4年生 <span lang="en">/ Undergraduate (4th year)</span><span class="count">2名</span><span class="chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="member-panel" id="members-b4">
+          <div>
+            <ul class="member-list member-list-wide">
+              <li class="member"><span class="member-name">篠村</span><span class="member-role">ISTA を用いた TV 正則化による画像のノイズ除去</span></li>
+              <li class="member"><span class="member-name">藤本</span><span class="member-role">小売データの回帰分析におけるスパース正則化手法の比較 ―解パスによる考察―</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="member-group">
+        <button type="button" class="member-toggle" aria-expanded="false" aria-controls="members-b3">
+          3年生 <span lang="en">/ Undergraduate (3rd year)</span><span class="count">4名</span><span class="chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="member-panel" id="members-b3">
+          <div>
+            <p class="member-note">卒業研究のテーマを決める前の、今学んでいる分野です。<span lang="en">Current areas of study.</span></p>
+            <ul class="member-list member-list-wide">
+              <li class="member"><span class="member-name">印牧</span><span class="member-role">金融工学</span></li>
+              <li class="member"><span class="member-name">川村</span><span class="member-role">金融工学</span></li>
+              <li class="member"><span class="member-name">佐々木</span><span class="member-role">自動車産業・競艇のデータに関する文献</span></li>
+              <li class="member"><span class="member-name">村上</span><span class="member-role">データサイエンスと機械学習</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="member-group">
+        <button type="button" class="member-toggle" aria-expanded="false" aria-controls="members-alumni">
+          卒業生 <span lang="en">/ Alumni</span><span class="count">7名</span><span class="chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="member-panel" id="members-alumni">
+          <div>
+            <p class="member-note">2023年度に経営システム工学科へ異動してからの卒業生です。<span lang="en">Since FY2023 (Dept. of Management Science and Engineering).</span></p>
+            <!-- 卒業年度ごと（新しい年度を上に）. 年度を足すときは h4 と ul を1組写す -->
+            <h4 class="member-year">2025年度（令和7年度） <span lang="en">/ Class of 2026</span></h4>
+            <ul class="member-list member-list-wide">
+              <li class="member"><span class="member-name">菅原</span><span class="member-role">画像処理に対する辞書学習の応用について</span></li>
+              <li class="member"><span class="member-name">堀内</span><span class="member-role">ノルムの近接作用素に関する研究</span></li>
+            </ul>
+            <h4 class="member-year">2024年度（令和6年度） <span lang="en">/ Class of 2025</span></h4>
+            <ul class="member-list member-list-wide">
+              <li class="member"><span class="member-name">佐々木 <span class="muted">（修士・知能メカトロニクスコース）</span></span><span class="member-role">HMLassoの部分問題と関連する最適化手法について</span></li>
+              <li class="member"><span class="member-name">岩下</span><span class="member-role">解パスによるデータの可視化と要因推定に関する研究</span></li>
+              <li class="member"><span class="member-name">剱物</span><span class="member-role">ロバスト主成分分析に対する主-双対分割法に関する研究</span></li>
+              <li class="member"><span class="member-name">藤村</span><span class="member-role">近接勾配法を用いたノイズ除去について</span></li>
+              <li class="member"><span class="member-name">星</span><span class="member-role">スパース性を用いた回帰分析について</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
     </section>
 
     <section id="optimization" class="card">
@@ -909,14 +1135,27 @@
     <section id="teaching" class="card">
       <h2>Teaching / 教育</h2>
 
-      <h3>Current courses</h3>
-      <ul>
-        <li>Advanced Mathematical Optimization (Graduate)<span class="sub">数理最適化特論（大学院）</span></li>
-        <li>Optimization Methods II (Undergraduate)<span class="sub">最適化手法II（学部）</span></li>
-        <li>Mathematical Statistics II (Undergraduate)<span class="sub">数理統計II（学部）</span></li>
-        <li>Database (Undergraduate)<span class="sub">データベース（学部）</span></li>
-        <li>Linear Algebra I (Undergraduate)<span class="sub">線形代数I（学部）</span></li>
-      </ul>
+      <div class="member-group">
+        <button type="button" class="member-toggle" aria-expanded="false" aria-controls="course-list">
+          Current courses <span lang="ja">/ 担当科目</span><span class="count">10科目</span><span class="chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="member-panel" id="course-list">
+          <div>
+            <ul class="exchange-list">
+              <li>Advanced Mathematical Optimization (Graduate)<span class="sub">数理最適化特論（大学院）</span></li>
+              <li>Optimization Methods II (Undergraduate)<span class="sub">最適化手法II（学部）</span></li>
+              <li>Mathematical Statistics II (Undergraduate)<span class="sub">数理統計II（学部）</span></li>
+              <li>Database (Undergraduate)<span class="sub">データベース（学部）</span></li>
+              <li>Linear Algebra I (Undergraduate)<span class="sub">線形代数I（学部）</span></li>
+              <li>Capstone Project (Undergraduate)<span class="sub">キャップストーンプロジェクト（学部）</span></li>
+              <li>Seminar I (Undergraduate)<span class="sub">セミナーI（学部）</span></li>
+              <li>Exercises in Systems Science (Undergraduate)<span class="sub">システム科学演習（学部）</span></li>
+              <li>Seminar II (Undergraduate)<span class="sub">セミナーII（学部）</span></li>
+              <li>Bachelor Thesis (Undergraduate)<span class="sub">卒業研究（学部）</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
       <h3>Teaching philosophy</h3>
       <p>教育方針は<strong>「理論と実装の両立」</strong>です。数理モデルで考え、アルゴリズムを作り、データで動かすまでを指導します。</p>
@@ -933,33 +1172,41 @@
       <h2>International / 国際連携</h2>
 
       <p>海外の理工系大学と共同研究や教員・学生の交流を進め、ダブルディグリーや共同での学生指導を目指しています。</p>
-      <p>国際交流活動実績（新しい順）：</p>
-      <ul class="dated-list">
-        <li>
-          <span class="date">Jun. 2026</span>
-          <a href="https://www.akita-pu.ac.jp/oshirase/oshirase2026/9404" target="_blank" rel="noopener noreferrer">King Mongkut's University of Technology Thonburi and Rajamangala University of Technology Thanyaburi (Thailand) / モンクット王工科大学トンブリ校・ラジャマンガラ工科大学タンヤブリ校（タイ）</a>
-          (Akita Prefectural University International Exchange Program)
-        </li>
-        <li>
-          <span class="date">Apr. 2026</span>
-          <a href="https://www.facebook.com/photo/?fbid=1474135601168861&amp;set=a.460461449202953" target="_blank" rel="noopener noreferrer">Chairperson, Master's Thesis Defense for Mr. Jedasapong Pio-on</a>
-          (Khon Kaen University, Thailand)
-        </li>
-        <li>
-          <span class="date">Sep.–Nov. 2025</span>
-          Academic Advisor for Mr. Jedasapong Pio-on (Khon Kaen University, Thailand), DPST Scholarship, Royal Thai Government
-        </li>
-        <li>
-          <span class="date">Jul. 2025</span>
-          <a href="https://www.akita-pu.ac.jp/oshirase/oshirase2025/8925" target="_blank" rel="noopener noreferrer">Lanzhou University and Northwest Minzu University (China) / 蘭州大学・西北民族大学（中国）</a>
-          (Akita Prefectural University International Exchange Program)
-        </li>
-        <li>
-          <span class="date">Dec. 2023</span>
-          <a href="https://ssp.jst.go.jp/report/2023/k_vol128.html" target="_blank" rel="noopener noreferrer">Khon Kaen University (Thailand) / コンケン大学（タイ）</a>
-          (JST Sakura Science Exchange Program)
-        </li>
-      </ul>
+      <div class="member-group">
+        <button type="button" class="member-toggle" aria-expanded="false" aria-controls="exchange-list">
+          国際交流活動実績（新しい順）<span class="count">5件</span><span class="chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="member-panel" id="exchange-list">
+          <div>
+            <ul class="dated-list exchange-list">
+              <li>
+                <span class="date">Jun. 2026</span>
+                <a href="https://www.akita-pu.ac.jp/oshirase/oshirase2026/9404" target="_blank" rel="noopener noreferrer">King Mongkut's University of Technology Thonburi and Rajamangala University of Technology Thanyaburi (Thailand) / モンクット王工科大学トンブリ校・ラジャマンガラ工科大学タンヤブリ校（タイ）</a>
+                (Akita Prefectural University International Exchange Program)
+              </li>
+              <li>
+                <span class="date">Apr. 2026</span>
+                <a href="https://www.facebook.com/photo/?fbid=1474135601168861&amp;set=a.460461449202953" target="_blank" rel="noopener noreferrer">Chairperson, Master's Thesis Defense for Mr. Jedasapong Pio-on</a>
+                (Khon Kaen University, Thailand)
+              </li>
+              <li>
+                <span class="date">Sep.–Nov. 2025</span>
+                Academic Advisor for Mr. Jedasapong Pio-on (Khon Kaen University, Thailand), DPST Scholarship, Royal Thai Government
+              </li>
+              <li>
+                <span class="date">Jul. 2025</span>
+                <a href="https://www.akita-pu.ac.jp/oshirase/oshirase2025/8925" target="_blank" rel="noopener noreferrer">Lanzhou University and Northwest Minzu University (China) / 蘭州大学・西北民族大学（中国）</a>
+                (Akita Prefectural University International Exchange Program)
+              </li>
+              <li>
+                <span class="date">Dec. 2023</span>
+                <a href="https://ssp.jst.go.jp/report/2023/k_vol128.html" target="_blank" rel="noopener noreferrer">Khon Kaen University (Thailand) / コンケン大学（タイ）</a>
+                (JST Sakura Science Exchange Program)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
       <p>
         We welcome joint supervision of graduate students and double degree programs with overseas universities.
       </p>
@@ -1028,7 +1275,7 @@
   <div>
     <span>&copy; Shin-ya Matsushita</span>
     <span>This is a personal website and does not represent the official views of Akita Prefectural University.</span>
-    <span class="muted">Last updated: <span id="last-updated">2026.12.5</span></span>
+    <span class="muted">Last updated: <span id="last-updated">2026.12.10</span></span>
   </div>
 </footer>
 
@@ -1041,7 +1288,8 @@
   var LAT = 39.39, LON = 140.06;
   var WEATHER_URL =
     "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
-    "&hourly=temperature_2m,weather_code&timezone=Asia%2FTokyo&forecast_days=1";
+    "&hourly=temperature_2m,weather_code" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=2";
 
   // 時間帯ごとの挨拶と表示
   var PERIODS = {
@@ -1089,6 +1337,9 @@
     if (p === "evening" && now.hour >= 17 && now.hour < 21) {
       g = { ja: "こんばんは", en: "Good evening" };
     }
+    nightNow = (g.ja === "おやすみなさい");
+    nightHour = now.hour;
+    showTomorrow();
     document.getElementById("greeting-ja").textContent = g.ja;
     document.getElementById("greeting-en").textContent = g.en;
     document.getElementById("akita-time").textContent =
@@ -1124,6 +1375,23 @@
   }
 
   var slotCodes = {};
+
+  // 「おやすみなさい」（21:00〜4:59）のときだけ, 由利本荘市の天気を一言.
+  // 21〜23時は明日, 0〜4時は今日（夜が明けてから）の1日の予報（天気と最高・最低気温）
+  var daily = null, nightNow = false, nightHour = 0;
+  function showTomorrow() {
+    var el = document.getElementById("greeting-tomorrow");
+    if (!el) return;
+    var i = (nightHour >= 21) ? 1 : 0;
+    var w = (nightNow && daily && typeof daily.weather_code[i] === "number") ? weatherOf(daily.weather_code[i]) : null;
+    if (!w) { el.hidden = true; return; }
+    var hi = daily.temperature_2m_max[i], lo = daily.temperature_2m_min[i];
+    var t = (typeof hi === "number" && typeof lo === "number")
+      ? "（最高 " + Math.round(hi) + "℃／最低 " + Math.round(lo) + "℃）" : "";
+    el.textContent = (i === 1 ? "明日" : "今日") + "の由利本荘は " + w[0] + " " + w[1] + t + "。 / " +
+      (i === 1 ? "Tomorrow" : "Today") + ": " + w[2];
+    el.hidden = false;
+  }
 
   function isSnow(code) {
     return typeof code === "number" && ((code >= 71 && code <= 77) || code === 85 || code === 86);
@@ -1209,6 +1477,8 @@
         var times = (data.hourly && data.hourly.time) || [];
         var temps = (data.hourly && data.hourly.temperature_2m) || [];
         var codes = (data.hourly && data.hourly.weather_code) || [];
+        daily = (data.daily && data.daily.weather_code) ? data.daily : null;
+        showTomorrow();
         Object.keys(SLOT_HOURS).forEach(function (k) {
           var hh = ("0" + SLOT_HOURS[k]).slice(-2) + ":00";
           var i = -1;
@@ -1233,6 +1503,8 @@
         else if (isRain(nowCode)) startSnow("rain", levelOf(nowCode));
       })
       .catch(function () {
+        daily = null;
+        showTomorrow();
         document.getElementById("weather-now").textContent =
           "気温を取得できませんでした / Temperature is not available right now.";
         ["morning", "day", "evening"].forEach(function (k) {
@@ -1288,6 +1560,31 @@
   var limited = document.querySelectorAll("[data-until]");
   for (var n = 0; n < limited.length; n++) {
     if (todayKey > limited[n].getAttribute("data-until")) limited[n].style.display = "none";
+  }
+
+  // メンバー：グループの題を押すと開く・閉じる（閉じている間は中身をキーボード・読み上げの対象から外す）
+  var memberButtons = document.querySelectorAll(".member-toggle");
+  for (var mb = 0; mb < memberButtons.length; mb++) {
+    (function (btn) {
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!panel) return;
+      panel.inert = true;
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        panel.classList.toggle("open", open);
+        panel.inert = !open;
+      });
+    })(memberButtons[mb]);
+  }
+
+  // ナビの「Members / メンバー」を押したときも, 欄を開いておく
+  var membersNav = document.querySelector('.site-nav a[href="#members"]');
+  var membersMain = document.querySelector(".members-main");
+  if (membersNav && membersMain) {
+    membersNav.addEventListener("click", function () {
+      if (membersMain.getAttribute("aria-expanded") !== "true") membersMain.click();
+    });
   }
 
   // ページの上へ戻るボタン
