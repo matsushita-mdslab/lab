@@ -446,6 +446,25 @@
       margin-bottom: 10px;
     }
 
+    /* お知らせの中の発表（発表者と題目を1件ずつ改行して並べる） */
+    .news-list .talk {
+      display: block;
+      margin: 6px 0 0 4px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent-soft);
+    }
+
+    .news-list .talk-name {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .news-list .talk-title {
+      display: block;
+      color: var(--text-sub);
+    }
+
     /* 学生へのメッセージ */
     .message {
       margin: 4px 0 16px;
@@ -1132,6 +1151,18 @@
           <span class="date open"><span data-l="ja">募集中</span><span data-l="en" lang="en">Open</span></span>
           <span data-l="ja"><a href="https://www.akita-pu.ac.jp/about/saiyo/9553" target="_blank" rel="noopener noreferrer">経営システム工学科 助教（1名）の公募</a>を行っています。採用予定日 2027年10月1日、応募締め切り 2027年1月7日（必着）。</span>
           <span data-l="en" lang="en"><a href="https://www.akita-pu.ac.jp/about/saiyo/9553" target="_blank" rel="noopener noreferrer">Job opening: Assistant Professor</a>, Department of Management Science and Engineering (start: Oct. 1, 2027; deadline: Jan. 7, 2027).</span>
+        </li>
+        <!-- 研究集会での学生の発表（2026-12-14 追加）. 12/16 までは「発表します」, 12/17 からは「発表しました」（data-until / data-from, 日本時間） -->
+        <li>
+          <span class="date"><span data-l="ja">2026年12月</span><span data-l="en" lang="en">Dec. 2026</span></span>
+          <span data-l="ja">研究集会「最適化法とその応用 第18回研究集会」（2026年12月16日（水）、秋田県立大学 本荘キャンパス）で、本研究室の4年生2名が<span data-until="2026-12-16">発表します</span><span data-from="2026-12-17">発表しました</span>。
+            <span class="talk"><span class="talk-name">篠村</span><span class="talk-title">ISTA を用いた TV 正則化による画像のノイズ除去</span></span>
+            <span class="talk"><span class="talk-name">藤本</span><span class="talk-title">小売データの回帰分析におけるスパース正則化手法の比較 ―解パスによる考察―</span></span>
+          </span>
+          <span data-l="en" lang="en">Two 4th-year students of our lab <span data-until="2026-12-16">will present</span><span data-from="2026-12-17">presented</span> at the 18th Workshop on Optimization Methods and Their Applications (Dec. 16, 2026, Akita Prefectural University, Honjo Campus).
+            <span class="talk"><span class="talk-name">Shinomura</span><span class="talk-title">Image denoising by TV regularization using ISTA</span></span>
+            <span class="talk"><span class="talk-name">Fujimoto</span><span class="talk-title">Comparison of sparse regularization methods in regression analysis of retail data: a solution-path study</span></span>
+          </span>
         </li>
         <li>
           <span class="date"><span data-l="ja">2026年11月</span><span data-l="en" lang="en">Nov. 2026</span></span>
@@ -1851,6 +1882,11 @@
   var limited = document.querySelectorAll("[data-until]");
   for (var n = 0; n < limited.length; n++) {
     if (todayKey > limited[n].getAttribute("data-until")) limited[n].style.display = "none";
+  }
+  // News：その日（data-from, 日本時間）より前は出さない（「発表します」→「発表しました」の切り替えなど）
+  var fromItems = document.querySelectorAll("[data-from]");
+  for (var m = 0; m < fromItems.length; m++) {
+    if (todayKey < fromItems[m].getAttribute("data-from")) fromItems[m].style.display = "none";
   }
 
   // メンバー：グループの題を押すと開く・閉じる（閉じている間は中身をキーボード・読み上げの対象から外す）
