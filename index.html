@@ -1387,6 +1387,27 @@
         <div class="nd-status" id="nd-status"></div>
         <p class="nd-credit"><span data-l="ja">イラスト：いらすとや</span><span data-l="en" lang="en">Illustrations: Irasutoya</span></p>
       </div>
+
+      <!-- スパースの解説と有用性（2026-12-16 追加. 先生の指示） -->
+      <h3><span data-l="ja">スパースってなに？</span><span data-l="en" lang="en">What does "sparse" mean?</span></h3>
+      <p><span data-l="ja">上のデモで「元との差分」を見ると、ほとんどが黒（0）で、光るのはノイズの乗った所だけでした。このように<strong>ほとんどが 0 で、0 でないものが少しだけ</strong>という性質を<strong>スパース</strong>（疎）といいます。この性質を手がかりにすると、次のようなことができます。</span><span data-l="en" lang="en">In the demo above, the "Difference" view is mostly black (0), and only the noisy dots light up. Data like this, with <strong>mostly zeros and only a few nonzero values</strong>, is called <strong>sparse</strong>. Sparsity is a useful clue:</span></p>
+      <div class="idea-cards">
+        <div class="idea">
+          <div class="idea-icon" aria-hidden="true">🧹</div>
+          <div class="idea-title"><span data-l="ja">ノイズを取りのぞく</span><span data-l="en" lang="en">Removing noise</span></div>
+          <div class="idea-text"><span data-l="ja">となりとの差がスパースになる画像を探すと、輪郭を残したままノイズを減らせます。</span><span data-l="en" lang="en">Looking for an image whose neighbor differences are sparse reduces noise while keeping the edges.</span></div>
+        </div>
+        <div class="idea">
+          <div class="idea-icon" aria-hidden="true">🔍</div>
+          <div class="idea-title"><span data-l="ja">大事なものを選ぶ</span><span data-l="en" lang="en">Finding what matters</span></div>
+          <div class="idea-text"><span data-l="ja">たくさんのデータの項目から、結果に関わる少しの項目だけを選べます。理由も説明しやすくなります。</span><span data-l="en" lang="en">Pick out the few factors that matter from a large number of them, which also makes the result easier to explain.</span></div>
+        </div>
+        <div class="idea">
+          <div class="idea-icon" aria-hidden="true">🔋</div>
+          <div class="idea-title"><span data-l="ja">むだなく動かす</span><span data-l="en" lang="en">Saving energy</span></div>
+          <div class="idea-text"><span data-l="ja">必要なときだけ力を入れ、あとは休む動かし方を見つけられます。省エネに役立ちます。</span><span data-l="en" lang="en">Find a way to apply force only when needed and rest otherwise, which helps save energy.</span></div>
+        </div>
+      </div>
     </section>
 
     <section id="research" class="card">
@@ -1515,6 +1536,14 @@
       </blockquote>
 
       <p data-l="en" lang="en">Students, including international students, are welcome. We value both theory and implementation.</p>
+      <!-- 留学希望の方へ：学部と大学院の日本語の能力など（英語版だけ. 2026-12-16 追加. 先生の指示） -->
+      <div data-l="en" lang="en">
+        <p><strong>For international applicants</strong> (linked pages are in Japanese)</p>
+        <ul>
+          <li><strong>Undergraduate:</strong> Japanese proficiency equivalent to <strong>JLPT N2 or higher is required</strong>, because lectures are given in Japanese (<a href="https://www.akita-pu.ac.jp/event2/e-gakubu2027/8366" target="_blank" rel="noopener noreferrer">guidelines</a>).</li>
+          <li><strong>Graduate school (master's and doctoral programs):</strong> classes are, in principle, given in Japanese. Your language ability to study and do research here is also checked through your documents and the interview: <strong>Japanese, English, etc. for the master's program; Japanese or English, etc. for the doctoral program</strong>. <strong>Before applying, you must contact the faculty member you wish to have as your supervisor</strong> and confirm that they can supervise you (<a href="https://www.akita-pu.ac.jp/up/files/www/event2/e-daigakuin/e-daigakuin2027/sys_M_ippan_bosyuyoukou.pdf" target="_blank" rel="noopener noreferrer">guidelines, PDF</a>).</li>
+        </ul>
+      </div>
 
       <h3><span data-l="ja">研究室で取り組むこと</span><span data-l="en" lang="en">What we do in the lab</span></h3>
       <p><span data-l="ja">Python でアルゴリズムを実装し、数値実験で確かめます。</span><span data-l="en" lang="en">We implement algorithms in Python and test them with numerical experiments.</span></p>
@@ -1586,7 +1615,7 @@
   <div>
     <span>&copy; Shin-ya Matsushita</span>
     <span><span data-l="ja">このページは個人のページで、秋田県立大学の公式の見解を表すものではありません。</span><span data-l="en" lang="en">This is a personal website and does not represent the official views of Akita Prefectural University.</span></span>
-    <span class="muted"><span data-l="ja">最終更新：</span><span data-l="en" lang="en">Last updated: </span><span id="last-updated">2026.12.10</span></span>
+    <span class="muted"><span data-l="ja">最終更新：</span><span data-l="en" lang="en">Last updated: </span><span id="last-updated">2026.12.16</span></span>
   </div>
 </footer>
 
