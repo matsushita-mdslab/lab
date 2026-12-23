@@ -914,6 +914,106 @@
       z-index: 10;
     }
 
+    /* ===== 時期の背景（日本時間）=====
+       クリスマス 12/20〜12/25 / 年末 12/26〜12/31 / お正月 1/1〜1/7.
+       朝・昼・晩の色分けはそのまま生かし, body に season-* のクラスを足して上から色を替える.
+       期間は下の JavaScript の seasonOf で変える. */
+    body.season-xmas {
+      --page-bg: linear-gradient(180deg, #fef2f2 0, #fffbeb 50%, #dcfce7 100%);
+      --header-bg: linear-gradient(120deg, #fecaca, #fef3c7 50%, #bbf7d0);
+      --header-border: #86efac;
+      --header-sub: #14532d;
+      --footer-bg: linear-gradient(120deg, #fee2e2, #f0fdf4);
+      --today-border: rgba(22, 163, 74, 0.5);
+      --today-now: #dcfce7;
+      --deco-strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22' viewBox='0 0 160 22'%3E%3Cpath d='M0 3Q40 15 80 3Q120 15 160 3' fill='none' stroke='%23166534' stroke-width='2'/%3E%3Cellipse cx='20' cy='13' rx='3.6' ry='5' fill='%23dc2626'/%3E%3Cellipse cx='60' cy='13' rx='3.6' ry='5' fill='%23f59e0b'/%3E%3Cellipse cx='100' cy='13' rx='3.6' ry='5' fill='%2316a34a'/%3E%3Cellipse cx='140' cy='13' rx='3.6' ry='5' fill='%232563eb'/%3E%3C/svg%3E");
+      --tree: #15803d; --tree-back: #86c79c; --ground: #ffffff;
+    }
+    body.season-xmas.time-day {
+      --page-bg: linear-gradient(180deg, #dbeafe 0, #f0f9ff 50%, #dcfce7 100%);
+    }
+    body.season-xmas.time-evening {
+      --page-bg: linear-gradient(180deg, #0b1f3a 0, #0f2f3a 55%, #14532d 100%);
+      --tree: #166534; --tree-back: #1f5a4a; --ground: #dbeafe;
+    }
+
+    body.season-yearend {
+      --page-bg: linear-gradient(180deg, #ede9fe 0, #faf5ff 50%, #fef9c3 100%);
+      --header-bg: linear-gradient(120deg, #ddd6fe, #f5f3ff 50%, #fde68a);
+      --header-border: #c4b5fd;
+      --header-sub: #3b2f7a;
+      --footer-bg: linear-gradient(120deg, #ede9fe, #fefce8);
+      --today-border: rgba(124, 58, 237, 0.4);
+      --today-now: #ede9fe;
+      --deco-strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22' viewBox='0 0 120 22'%3E%3Cg transform='translate(30 11)'%3E%3Cg stroke='%236366a8' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(90 11) scale(.65)'%3E%3Cg stroke='%236366a8' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='60' cy='11' r='2' fill='%23ca8a04'/%3E%3Ccircle cx='0' cy='11' r='2' fill='%23ca8a04'/%3E%3Ccircle cx='120' cy='11' r='2' fill='%23ca8a04'/%3E%3C/svg%3E");
+      --hill: #a5a8cf; --hill-front: #c7cae6; --ground: #ffffff; --bell: #8a6a1f;
+    }
+    body.season-yearend.time-day {
+      --page-bg: linear-gradient(180deg, #dbeafe 0, #eef2ff 50%, #f8fafc 100%);
+    }
+    body.season-yearend.time-evening {
+      --page-bg: linear-gradient(180deg, #0f1035 0, #27246b 60%, #4c3f91 100%);
+      --hill: #3f3d7d; --hill-front: #5a589c; --ground: #cbd5f5; --bell: #d4a537;
+    }
+
+    body.season-newyear {
+      --page-bg: linear-gradient(180deg, #fff1f2 0, #ffedd5 50%, #fdba74 100%);
+      --header-bg: linear-gradient(120deg, #fecaca, #fff7ed 50%, #fde68a);
+      --header-border: #fca5a5;
+      --header-sub: #991b1b;
+      --footer-bg: linear-gradient(120deg, #fee2e2, #fefce8);
+      --today-border: rgba(220, 38, 38, 0.4);
+      --today-now: #fee2e2;
+      --deco-strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22' viewBox='0 0 120 22'%3E%3Crect width='120' height='6' fill='%23d9b45b'/%3E%3Cpath d='M0 6L8 0M15 6L23 0M30 6L38 0M45 6L53 0M60 6L68 0M75 6L83 0M90 6L98 0M105 6L113 0' stroke='%23a16207' stroke-width='1.5'/%3E%3Cpath d='M55 6h9v5h5v5h5v5h-9v-5h-5v-5h-5z' fill='%23fff' stroke='%23b91c1c' stroke-width='.8'/%3E%3C/svg%3E");
+      --hill: #9f8fb0; --hill-front: #c08497; --ground: #ffffff; --sun: #ef4444; --pine: #166534;
+    }
+    body.season-newyear.time-day {
+      --page-bg: linear-gradient(180deg, #bae6fd 0, #f0f9ff 50%, #fef3c7 100%);
+      --hill: #7f9fbf; --hill-front: #a9c3d9;
+    }
+    body.season-newyear.time-evening {
+      --page-bg: linear-gradient(180deg, #1e1b4b 0, #5b1a3a 60%, #9f3a2f 100%);
+      --hill: #3b2a55; --hill-front: #5a3355; --ground: #f1d5db; --sun: #fef3c7; --pine: #0f3d24;
+    }
+
+    /* 画面の下に置く景色（カードの後ろ. 左右の余白から見える） */
+    .season-scene {
+      display: none;
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 46vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    body.season-xmas .scene-xmas,
+    body.season-yearend .scene-yearend,
+    body.season-newyear .scene-newyear {
+      display: block;
+    }
+    body:not(.time-evening) .night-only, body.time-evening .day-only { display: none; }
+
+    /* ヘッダーの上のふちの飾り（スマホでも見える） */
+    body[class*="season-"] header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: var(--deco-strip) repeat-x center top;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      body[class*="season-"] header { padding-top: 28px; }
+    }
+
+    @media print {
+      .season-scene { display: none !important; }
+    }
+
     .contact-label {
       display: block;
       font-weight: 600;
@@ -1609,6 +1709,10 @@
 </main>
 
 <button type="button" class="to-top" id="to-top" aria-label="ページの上へ戻る / Back to top">↑</button>
+<!-- 時期の背景：クリスマス（ツリー）・年末（除夜の鐘と雪の山）・お正月（初日の出と門松）. 期間中だけ出る. 絵は自作の図形 -->
+<svg class="season-scene scene-xmas" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="night-only" fill="#fef9c3"><circle cx="40" cy="40" r="2"/><circle cx="95" cy="95" r="1.5"/><circle cx="160" cy="30" r="2"/><circle cx="200" cy="120" r="1.5"/><circle cx="1240" cy="60" r="2"/><circle cx="1300" cy="20" r="1.5"/><circle cx="1350" cy="100" r="2"/><circle cx="1410" cy="45" r="2"/><circle cx="420" cy="50" r="1.5"/><circle cx="700" cy="30" r="2"/><circle cx="980" cy="70" r="1.5"/></g><g transform="translate(30 350) scale(0.7)"><rect x="-7" y="-14" width="14" height="22" fill="#7c4a21"/><path d="M0-170L34-112H18L50-62H28L64-10H-64L-28-62H-50L-18-112H-34Z" fill="var(--tree-back)"/></g><g transform="translate(195 352) scale(0.6)"><rect x="-7" y="-14" width="14" height="22" fill="#7c4a21"/><path d="M0-170L34-112H18L50-62H28L64-10H-64L-28-62H-50L-18-112H-34Z" fill="var(--tree-back)"/></g><g transform="translate(1255 352) scale(0.65)"><rect x="-7" y="-14" width="14" height="22" fill="#7c4a21"/><path d="M0-170L34-112H18L50-62H28L64-10H-64L-28-62H-50L-18-112H-34Z" fill="var(--tree-back)"/></g><g transform="translate(1415 350) scale(0.7)"><rect x="-7" y="-14" width="14" height="22" fill="#7c4a21"/><path d="M0-170L34-112H18L50-62H28L64-10H-64L-28-62H-50L-18-112H-34Z" fill="var(--tree-back)"/></g><path d="M0 345Q180 318 420 350T900 345T1440 340V400H0Z" fill="var(--ground)"/><g transform="translate(110 368) scale(1.15)"><rect x="-7" y="-14" width="14" height="22" fill="#7c4a21"/><path d="M0-170L34-112H18L50-62H28L64-10H-64L-28-62H-50L-18-112H-34Z" fill="var(--tree)"/><path d="M0-190l5.500 12 13 1.500-9.700 8.800 2.700 12.900L0-161.300l-11.500 6.500 2.700-12.900-9.700-8.800 13-1.500z" fill="#facc15"/><circle cx="-10" cy="-122" r="5" fill="#ef4444"/><circle cx="12" cy="-104" r="5" fill="#facc15"/><circle cx="-20" cy="-76" r="5" fill="#60a5fa"/><circle cx="8" cy="-70" r="5" fill="#ef4444"/><circle cx="30" cy="-66" r="5" fill="#facc15"/><circle cx="-38" cy="-22" r="5" fill="#facc15"/><circle cx="-8" cy="-34" r="5" fill="#ef4444"/><circle cx="20" cy="-24" r="5" fill="#60a5fa"/><circle cx="44" cy="-18" r="5" fill="#ef4444"/></g><g transform="translate(1335 368) scale(1.15)"><rect x="-7" y="-14" width="14" height="22" fill="#7c4a21"/><path d="M0-170L34-112H18L50-62H28L64-10H-64L-28-62H-50L-18-112H-34Z" fill="var(--tree)"/><path d="M0-190l5.500 12 13 1.500-9.700 8.800 2.700 12.900L0-161.300l-11.500 6.500 2.700-12.900-9.700-8.800 13-1.500z" fill="#facc15"/><circle cx="-10" cy="-122" r="5" fill="#ef4444"/><circle cx="12" cy="-104" r="5" fill="#facc15"/><circle cx="-20" cy="-76" r="5" fill="#60a5fa"/><circle cx="8" cy="-70" r="5" fill="#ef4444"/><circle cx="30" cy="-66" r="5" fill="#facc15"/><circle cx="-38" cy="-22" r="5" fill="#facc15"/><circle cx="-8" cy="-34" r="5" fill="#ef4444"/><circle cx="20" cy="-24" r="5" fill="#60a5fa"/><circle cx="44" cy="-18" r="5" fill="#ef4444"/></g></svg>
+<svg class="season-scene scene-yearend" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="night-only" fill="#fef9c3"><circle cx="40" cy="40" r="2"/><circle cx="95" cy="95" r="1.5"/><circle cx="160" cy="30" r="2"/><circle cx="200" cy="120" r="1.5"/><circle cx="1240" cy="60" r="2"/><circle cx="1300" cy="20" r="1.5"/><circle cx="1350" cy="100" r="2"/><circle cx="1410" cy="45" r="2"/><circle cx="420" cy="50" r="1.5"/><circle cx="700" cy="30" r="2"/><circle cx="980" cy="70" r="1.5"/></g><circle class="night-only" cx="1290" cy="60" r="26" fill="#fef3c7"/><path d="M1100 360L1268 215L1308 170L1324 178L1344 162L1400 222L1580 360Z" fill="var(--hill)"/><path d="M1268 215L1308 170L1324 178L1344 162L1400 222L1376 208L1356 232L1334 206L1310 234L1290 208Z" fill="var(--ground)"/><path d="M0 340Q240 310 560 345T1100 335T1440 330V400H0Z" fill="var(--hill-front)"/><path d="M0 362Q300 342 700 366T1440 356V400H0Z" fill="var(--ground)"/><g transform="translate(110 205)"><path d="M-78 160V-8M78 160V-8" stroke="#6b4a2b" stroke-width="10"/><path d="M-108-6Q-50-22 0-58Q50-22 108-6V4H-108Z" fill="#4b4a6b"/><path d="M0 0V24" stroke="#6b4a2b" stroke-width="6"/><path d="M-32 108V52Q-32 22 0 22T32 52V108Q36 112 38 118H-38Q-36 112-32 108Z" fill="var(--bell)"/><path d="M-32 58H32M-32 92H32M0 58V92" stroke="#5c4512" stroke-width="2.500" fill="none"/></g></svg>
+<svg class="season-scene scene-newyear" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="night-only" fill="#fef9c3"><circle cx="40" cy="40" r="2"/><circle cx="95" cy="95" r="1.5"/><circle cx="160" cy="30" r="2"/><circle cx="200" cy="120" r="1.5"/><circle cx="1240" cy="60" r="2"/><circle cx="1300" cy="20" r="1.5"/><circle cx="1350" cy="100" r="2"/><circle cx="1410" cy="45" r="2"/><circle cx="420" cy="50" r="1.5"/><circle cx="700" cy="30" r="2"/><circle cx="980" cy="70" r="1.5"/></g><g class="day-only" fill="var(--sun)"><circle cx="1330" cy="225" r="120" opacity=".18"/><circle cx="1330" cy="225" r="85" opacity=".25"/><circle cx="1330" cy="225" r="55"/></g><circle class="night-only" cx="1290" cy="60" r="26" fill="var(--sun)"/><path d="M-110 360L58 215L98 170L114 178L134 162L190 222L370 360Z" fill="var(--hill)"/><path d="M58 215L98 170L114 178L134 162L190 222L166 208L146 232L124 206L100 234L80 208Z" fill="var(--ground)"/><path d="M0 335Q240 300 560 335T1100 300T1440 285V400H0Z" fill="var(--hill-front)"/><path d="M0 362Q300 342 700 366T1440 356V400H0Z" fill="var(--ground)"/><g transform="translate(95 372) scale(0.85)"><path d="M-22 0V-92L-8-106V0ZM-7 0V-122L8-136V0ZM9 0V-80L23-94V0Z" fill="#65a30d" stroke="#3f6212" stroke-width="1.500"/><g fill="var(--pine)"><path d="M-54-10L-46-58L-34-28L-26-66L-18-26L0-60L16-26L26-66L34-28L46-58L54-10Z"/></g><rect x="-42" y="-24" width="84" height="34" rx="3" fill="#d9b45b"/><path d="M-42-12H42M-42-1H42" stroke="#a16207" stroke-width="3"/><circle cx="-14" cy="-32" r="7" fill="#dc2626"/><circle cx="14" cy="-32" r="7" fill="#fff" stroke="#dc2626"/></g><g transform="translate(1370 372) scale(0.85)"><path d="M-22 0V-92L-8-106V0ZM-7 0V-122L8-136V0ZM9 0V-80L23-94V0Z" fill="#65a30d" stroke="#3f6212" stroke-width="1.500"/><g fill="var(--pine)"><path d="M-54-10L-46-58L-34-28L-26-66L-18-26L0-60L16-26L26-66L34-28L46-58L54-10Z"/></g><rect x="-42" y="-24" width="84" height="34" rx="3" fill="#d9b45b"/><path d="M-42-12H42M-42-1H42" stroke="#a16207" stroke-width="3"/><circle cx="-14" cy="-32" r="7" fill="#dc2626"/><circle cx="14" cy="-32" r="7" fill="#fff" stroke="#dc2626"/></g></svg>
 <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
 <footer>
@@ -1672,12 +1776,24 @@
     return m ? m[1] : null;
   }
 
+  // 時期の背景（日本時間）：クリスマス 12/20〜25, 年末 12/26〜31, お正月 1/1〜7. ほかの日はなし.
+  // 確認用：?season=xmas / yearend / newyear / none（?time= と組み合わせてよい）
+  function seasonOf(month, day) {
+    var m = /[?&]season=(xmas|yearend|newyear|none)\b/.exec(window.location.search);
+    if (m) return m[1] === "none" ? "" : m[1];
+    if (month === 12 && day >= 20 && day <= 25) return "xmas";
+    if (month === 12 && day >= 26) return "yearend";
+    if (month === 1 && day <= 7) return "newyear";
+    return "";
+  }
+
   var WEEKDAY_JA = { Sun: "日", Mon: "月", Tue: "火", Wed: "水", Thu: "木", Fri: "金", Sat: "土" };
 
   function updatePeriod() {
     var now = akitaNow();
     var p = forcedPeriod() || periodOf(now.hour);
-    document.body.className = "time-" + p;
+    var season = seasonOf(now.month, now.day);
+    document.body.className = "time-" + p + (season ? " season-" + season : "");
     // 晩のうち 17:00〜20:59 は「こんばんは」, 21:00〜4:59 は「おやすみなさい」
     var g = PERIODS[p];
     if (p === "evening" && now.hour >= 17 && now.hour < 21) {
