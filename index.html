@@ -272,6 +272,37 @@
       line-height: 1.3;
     }
 
+    /* 雨と雪を言葉の色と形でも見分ける：雨は青地に白, 雪は白地に水色の枠 */
+    .now-wx {
+      margin-top: 2px;
+      font-size: 0.9rem;
+    }
+
+    .now-wx.is-rain .wx-text,
+    .now-wx.is-snow .wx-text,
+    .slot .wx.is-rain .wx-text,
+    .slot .wx.is-snow .wx-text {
+      display: inline-block;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid #1d4ed8;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .now-wx.is-rain .wx-text,
+    .slot .wx.is-rain .wx-text {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .now-wx.is-snow .wx-text,
+    .slot .wx.is-snow .wx-text {
+      background: #ffffff;
+      border-color: #38bdf8;
+      color: #075985;
+    }
+
     .slot-name, .slot-time {
       display: block;
     }
@@ -1297,14 +1328,18 @@
 
       .slot {
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        padding: 3px 4px;
+        gap: 1px;
+        min-width: 0;
+        padding: 3px 2px;
       }
 
       .slot .wx {
-        display: inline;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
       }
 
       .slot .wx-icon {
@@ -1313,6 +1348,7 @@
 
       .slot .temp {
         display: inline;
+        white-space: nowrap;
         font-size: 0.95rem;
       }
 
@@ -1324,6 +1360,18 @@
         overflow: hidden;
         clip: rect(0 0 0 0);
         white-space: nowrap;
+      }
+
+      /* 雨と雪だけは, スマホでも言葉を出す */
+      .slot .wx.is-rain .wx-text,
+      .slot .wx.is-snow .wx-text {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+        padding: 0 3px;
+        font-size: 0.65rem;
       }
 
       .weather-credit {
@@ -1367,6 +1415,7 @@
       </div>
       <div class="weather">
         <div class="weather-now" id="weather-now"><span data-l="ja">秋田県由利本荘市の今日の天気と気温</span><span data-l="en" lang="en">Today's weather in Yurihonjo, Akita</span></div>
+        <div class="now-wx" id="now-wx" hidden></div>
         <div class="weather-slots">
           <div class="slot" id="slot-morning"><span class="slot-name"><span data-l="ja">朝</span><span data-l="en" lang="en">Morning</span></span><span class="slot-time muted">7:00</span><span class="wx" id="wx-morning">--</span><span class="temp" id="temp-morning">--</span></div>
           <div class="slot" id="slot-day"><span class="slot-name"><span data-l="ja">昼</span><span data-l="en" lang="en">Noon</span></span><span class="slot-time muted">12:00</span><span class="wx" id="wx-day">--</span><span class="temp" id="temp-day">--</span></div>
@@ -2007,6 +2056,7 @@
     nightNow = (g.ja === "おやすみなさい");
     nightHour = now.hour;
     showTomorrow();
+    showNow();
     document.getElementById("greeting-ja").textContent = t(g.ja, g.en);
     document.getElementById("akita-time").textContent = t(
       "秋田は今 " + now.month + "月" + now.day + "日(" + WEEKDAY_JA[now.weekday] + ") " +
@@ -2025,11 +2075,11 @@
     if (code === 2) return ["⛅", "晴れ時々くもり", "Partly cloudy"];
     if (code === 3) return ["☁️", "くもり", "Cloudy"];
     if (code === 45 || code === 48) return ["🌫️", "霧", "Fog"];
-    if (code >= 51 && code <= 57) return ["🌦️", "霧雨", "Drizzle"];
-    if (code >= 61 && code <= 67) return ["🌧️", "雨", "Rain"];
-    if (code >= 71 && code <= 77) return ["🌨️", "雪", "Snow"];
-    if (code >= 80 && code <= 82) return ["🌦️", "にわか雨", "Showers"];
-    if (code === 85 || code === 86) return ["🌨️", "にわか雪", "Snow showers"];
+    if (code >= 51 && code <= 57) return ["☔", "霧雨", "Drizzle"];
+    if (code >= 61 && code <= 67) return ["☔", "雨", "Rain"];
+    if (code >= 71 && code <= 77) return ["⛄", "雪", "Snow"];
+    if (code >= 80 && code <= 82) return ["☔", "にわか雨", "Rain showers"];
+    if (code === 85 || code === 86) return ["⛄", "にわか雪", "Snow showers"];
     if (code >= 95) return ["⛈️", "雷雨", "Thunderstorm"];
     return null;
   }
@@ -2037,6 +2087,8 @@
   function showWeather(k, code) {
     var el = document.getElementById("wx-" + k);
     var w = (typeof code === "number") ? weatherOf(code) : null;
+    el.classList.toggle("is-rain", isRain(code));
+    el.classList.toggle("is-snow", isSnow(code));
     el.innerHTML = w
       ? '<span class="wx-icon" aria-hidden="true">' + w[0] + '</span><span class="wx-text">' + t(w[1], w[2]) + "</span>"
       : "--";
@@ -2078,16 +2130,20 @@
     return 1;
   }
 
-  // 雪：小さな点がゆっくり落ちる. 雨：細い線が斜めに速く落ちる（動きを減らす設定の人には出さない）
+  // 雪：白い雪の結晶（水色のふち）がゆっくり舞う. 雨：青い線が斜めに速く落ちる（動きを減らす設定の人には出さない）
   // 強いほど数が多く, 雨は速く太く, 雪は大きくなる
-  var snowStarted = false;
+  // 今と同じ降り方なら何もしない. 変わったら前の動きを止めてから始める. kind が空なら止めるだけ
+  var snowKey = "", snowRun = 0;
   function startSnow(kind, level) {
     var rain = (kind === "rain");
     level = level || 1;
-    if (snowStarted) return;
+    var key = kind ? kind + level : "";
+    if (key === snowKey) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    snowStarted = true;
+    snowKey = key;
+    var run = ++snowRun;
     var cv = document.getElementById("snow");
+    if (!kind) { cv.style.display = "none"; return; }
     var ctx = cv.getContext("2d");
     cv.style.display = "block";
     var flakes = [], W = 0, H = 0;
@@ -2103,17 +2159,18 @@
     var fast = [0.8, 1, 1.3][level - 1];
     for (var i = 0; i < count; i++) {
       flakes.push({ x: Math.random() * W, y: Math.random() * H,
-                    r: rain ? (10 + Math.random() * 10) * fast : (1.5 + Math.random() * 2.5) * [0.8, 1, 1.3][level - 1],
+                    r: rain ? (10 + Math.random() * 10) * fast : (5 + Math.random() * 4) * [0.8, 1, 1.3][level - 1],
                     v: rain ? (7 + Math.random() * 5) * fast : (0.4 + Math.random() * 0.8) * fast,
                     w: Math.random() * Math.PI * 2 });
     }
     function draw() {
+      if (run !== snowRun) return;
       if (!document.hidden) {
         ctx.clearRect(0, 0, W, H);
         var dark = document.body.classList.contains("time-evening");
         if (rain) {
-          ctx.strokeStyle = dark ? "rgba(191,219,254,0.45)" : "rgba(100,116,139,0.35)";
-          ctx.lineWidth = [1, 1.2, 1.6][level - 1];
+          ctx.strokeStyle = dark ? "rgba(96,165,250,0.8)" : "rgba(37,99,235,0.55)";
+          ctx.lineWidth = [1.4, 1.8, 2.3][level - 1];
           flakes.forEach(function (f) {
             f.y += f.v; f.x -= f.v * 0.2;
             if (f.y > H + 20 || f.x < -20) { f.y = -20; f.x = Math.random() * (W + 40); }
@@ -2122,11 +2179,22 @@
           window.requestAnimationFrame(draw);
           return;
         }
-        ctx.fillStyle = dark ? "rgba(255,255,255,0.85)" : "rgba(148,163,184,0.55)";
+        ctx.lineCap = "round";
         flakes.forEach(function (f) {
           f.y += f.v; f.w += 0.01; f.x += Math.sin(f.w) * 0.4;
-          if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+          if (f.y > H + 15) { f.y = -15; f.x = Math.random() * W; }
+          // 雪の結晶：6本の枝と, その先の小さな枝. 明るい背景では水色のふちを先にかく
+          ctx.beginPath();
+          for (var a = 0; a < 6; a++) {
+            var q = a * Math.PI / 3 + f.w * 0.3, c = Math.cos(q), s = Math.sin(q);
+            ctx.moveTo(f.x, f.y); ctx.lineTo(f.x + f.r * c, f.y + f.r * s);
+            for (var e = -1; e <= 1; e += 2) {
+              ctx.moveTo(f.x + f.r * 0.55 * c, f.y + f.r * 0.55 * s);
+              ctx.lineTo(f.x + f.r * (0.55 * c + 0.35 * Math.cos(q + e * 0.9)), f.y + f.r * (0.55 * s + 0.35 * Math.sin(q + e * 0.9)));
+            }
+          }
+          if (!dark) { ctx.strokeStyle = "rgba(14,165,233,0.75)"; ctx.lineWidth = 2.6; ctx.stroke(); }
+          ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.lineWidth = 1.2; ctx.stroke();
         });
       }
       window.requestAnimationFrame(draw);
@@ -2136,6 +2204,33 @@
 
   function fmt(t) {
     return (typeof t === "number") ? t.toFixed(1) + " ℃" : "--";
+  }
+
+  // 今の時刻の予報（1時間ごと）を1行で出し, 背景の雪・雨も同じ予報に合わせる
+  // （?snow=1〜3, ?rain=1〜3 で背景の強さを変えて試せる）
+  var hourly = null;
+  function showNow() {
+    var el = document.getElementById("now-wx");
+    var q = window.location.search;
+    var ts = q.match(/[?&]snow=([123])\b/), tr = q.match(/[?&]rain=([123])\b/);
+    var now = akitaNow(), code = null;
+    var key = now.year + "-" + ("0" + now.month).slice(-2) + "-" + ("0" + now.day).slice(-2) +
+      "T" + ("0" + now.hour).slice(-2) + ":00";
+    var i = hourly ? hourly.times.indexOf(key) : -1;
+    if (i >= 0) code = hourly.codes[i];
+    var w = (typeof code === "number") ? weatherOf(code) : null;
+    el.hidden = !w;
+    if (w) {
+      el.classList.toggle("is-rain", isRain(code));
+      el.classList.toggle("is-snow", isSnow(code));
+      el.innerHTML = t("今の天気（" + now.hour + "時の予報）：", "Now (" + now.hour + ":00 forecast): ") +
+        '<span aria-hidden="true">' + w[0] + '</span> <span class="wx-text">' + t(w[1], w[2]) + "</span>";
+    }
+    if (ts) startSnow("snow", Number(ts[1]));
+    else if (tr) startSnow("rain", Number(tr[1]));
+    else if (isSnow(code)) startSnow("snow", levelOf(code));
+    else if (isRain(code)) startSnow("rain", levelOf(code));
+    else startSnow("");
   }
 
   function updateWeather() {
@@ -2160,22 +2255,14 @@
           showWeather(k, (i >= 0) ? codes[i] : null);
           slotCodes[k] = (i >= 0) ? codes[i] : null;
         });
-        // 今の時刻（1時間ごとの予報）の天気が雪なら雪を, 雨なら雨を背景に降らせる（?snow=1〜3, ?rain=1〜3 で強さを変えて試せる）
-        var nowHH = ("0" + akitaNow().hour).slice(-2) + ":00";
-        var nowCode = null;
-        for (var n = 0; n < times.length; n++) {
-          if (times[n].slice(11, 16) === nowHH) { nowCode = codes[n]; break; }
-        }
-        var q = window.location.search;
-        var ts = q.match(/[?&]snow=([123])\b/), tr = q.match(/[?&]rain=([123])\b/);
-        if (ts) startSnow("snow", Number(ts[1]));
-        else if (tr) startSnow("rain", Number(tr[1]));
-        else if (isSnow(nowCode)) startSnow("snow", levelOf(nowCode));
-        else if (isRain(nowCode)) startSnow("rain", levelOf(nowCode));
+        hourly = { times: times, codes: codes };
+        showNow();
       })
       .catch(function () {
         daily = null;
         weatherFailed = true;
+        hourly = null;
+        showNow();
         showTomorrow();
         document.getElementById("weather-now").textContent =
           t("気温を取得できませんでした", "Temperature is not available right now.");
