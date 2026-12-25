@@ -14,7 +14,7 @@
       document.documentElement.lang = l;
     })();
   </script>
-  <title>数理データ科学研究室 | Mathematical Data Science Laboratory</title>
+  <title>数理データ科学研究室（松下慎也・秋田県立大学） | Mathematical Data Science Laboratory</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- 検索結果・SNS で共有したときの説明とタブのアイコン -->
@@ -25,7 +25,53 @@
   <meta property="og:url" content="https://matsushita-mdslab.github.io/lab/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:locale:alternate" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <!-- 2026-12-25（v11）：共有したときの画像（ogp.png を index.html と同じ場所に置く. 作り方は 共有用画像_20261225/） -->
+  <meta property="og:image" content="https://matsushita-mdslab.github.io/lab/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="数理データ科学研究室（秋田県立大学 経営システム工学科 松下慎也）">
+  <meta property="og:site_name" content="数理データ科学研究室">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 2026-12-25（v11）：研究室と主宰者の情報を検索エンジンに伝える（構造化データ） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://matsushita-mdslab.github.io/lab/#person",
+        "name": "松下 慎也",
+        "alternateName": "Shin-ya Matsushita",
+        "url": "https://matsushita-mdslab.github.io/lab/",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "秋田県立大学",
+          "alternateName": "Akita Prefectural University",
+          "url": "https://www.akita-pu.ac.jp/"
+        },
+        "knowsAbout": ["最適化", "不動点理論", "単調作用素", "データサイエンス", "Optimization", "Fixed point theory", "Monotone operators", "Data science"],
+        "sameAs": [
+          "https://researchmap.jp/read0132329",
+          "https://scholar.google.com/citations?user=E6WMyXwAAAAJ"
+        ]
+      },
+      {
+        "@type": "ResearchOrganization",
+        "@id": "https://matsushita-mdslab.github.io/lab/#lab",
+        "name": "数理データ科学研究室",
+        "alternateName": "Mathematical Data Science Laboratory",
+        "url": "https://matsushita-mdslab.github.io/lab/",
+        "logo": "https://matsushita-mdslab.github.io/lab/ogp.png",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "秋田県立大学 システム科学技術学部 経営システム工学科",
+          "url": "https://www.mse.akita-pu.ac.jp/"
+        },
+        "founder": {"@id": "https://matsushita-mdslab.github.io/lab/#person"}
+      }
+    ]
+  }
+  </script>
   <!-- 日本語版と英語版があることを検索エンジンに知らせる（同じページ. 英語版は ?lang=en） -->
   <link rel="alternate" hreflang="ja" href="https://matsushita-mdslab.github.io/lab/">
   <link rel="alternate" hreflang="en" href="https://matsushita-mdslab.github.io/lab/?lang=en">
